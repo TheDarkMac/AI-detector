@@ -274,6 +274,7 @@ AVEC_IDENTIFICATION = {
     "identification_vide",
     "hors_perimetre",
     "polyglotte_valide",
+    "visualisations_trop_nombreuses",
     "partie_tronquee",
 }
 
@@ -297,6 +298,19 @@ HOSTILES: dict[str, list[Ligne]] = {
         visualisation(),
         non_menee("format_partiel"),
         *FINS,
+    ],
+    # 10 visualisations sur la partie 1, puis 8 sur la partie 3 : le rapport en admet 16 en tout
+    # (ADR-0281, ERR-0015).
+    "visualisations_trop_nombreuses": [
+        identification(partie(), partie(2, 1, "zip"), partie(3, 2, "pdf")),
+        *[visualisation(partie=1) for _ in range(10)],
+        module("alpha"),
+        observation("alpha/1", partie=3),
+        *[visualisation(partie=3) for _ in range(8)],
+        module("alpha", partie=3),
+        non_menee("format_partiel", module=None, partie=2),
+        VERSIONS,
+        FIN,
     ],
     "visualisation_falsifiee": [visualisation(empreinte="0" * 64)],
     "visualisation_d_un_autre_module": [visualisation("intrus")],
