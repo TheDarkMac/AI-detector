@@ -291,3 +291,12 @@ Un ADR (*Architecture Decision Record*) consigne une décision, son contexte, **
 | [ADR-0274](ADR-0274-effectifs-et-parties.md) | Effectifs : 400 authentiques en évaluation par famille, un original sur trois en calibrage | Accepté | 2026-11-25 |
 | [ADR-0275](ADR-0275-derives-fabriques-par-scripts.md) | Transformés, retouchés et malformés fabriqués sur le poste par des scripts versionnés | Accepté | 2026-11-25 |
 | [ADR-0276](ADR-0276-manifeste-et-description-du-corpus.md) | Manifeste au dépôt, version 1.0.0, description publiée ; pas de sous-catégorie « références » | Accepté | 2026-11-25 |
+| [ADR-0277](ADR-0277-banc-en-parallele-avec-reprise.md) | Banc : plusieurs fichiers analysés à la fois, journal de reprise | Accepté | 2026-11-26 |
+| [ADR-0278](ADR-0278-evaluation-et-niveau-des-indices-au-catalogue.md) | Évaluation et niveau permis inscrits au catalogue, puis seconde passe | Accepté | 2026-11-26 |
+| [ADR-0279](ADR-0279-taux-ecrits-dans-les-fiches.md) | Taux de chaque fiche écrits par le banc, entre deux marqueurs | Accepté | 2026-11-26 |
+| [ADR-0280](ADR-0280-publication-des-rapports-et-ecarts.md) | Rapports publiés tels que mesurés, écarts corrigés ensuite | Accepté | 2026-11-26 |
+| [ADR-0281](ADR-0281-visualisations-bornees-a-la-reception.md) | Visualisations bornées à la réception : 16 pour le fichier, module partiel au-delà | Accepté | 2026-11-29 |
+| [ADR-0282](ADR-0282-portee-de-l-equipe-rouge.md) | Équipe rouge dans les deux sens, chaque règle orientée visée | Accepté | 2026-11-30 |
+| [ADR-0283](ADR-0283-fichiers-de-l-equipe-rouge-au-depot.md) | Fichiers de l'équipe rouge petits, au dépôt, vérifiés par un test | Accepté | 2026-11-30 |
+| [ADR-0284](ADR-0284-contournements-publies-corriges-a-part.md) | Contournements publiés tels quels, corrigés à part | Accepté | 2026-11-30 |
+| [ADR-0285](ADR-0285-retouches-soignees-par-scripts-informes.md) | Retouches soignées faites par des scripts qui connaissent les règles | Accepté | 2026-11-30 |

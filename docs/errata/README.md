@@ -29,3 +29,4 @@ Toute erreur constatée — d'analyse, de documentation, de décision ou d'exéc
 | [ERR-0014](ERR-0014-total-des-parties-du-corpus.md) | Description du corpus de référence : total des parties faux | `verification/corpus-de-reference.md` | T101 | 2026-11-26 |
 | [ERR-0015](ERR-0015-visualisations-trop-nombreuses.md) | Plus de 16 visualisations : arrêt brutal de l'analyse au lieu d'un rapport | `_orchestration/travail.py`, application d'ADR-0200 | T101 | 2026-11-26 |
 | [ERR-0016](ERR-0016-tests-du-banc-dependants-du-temps.md) | Tests du banc en parallèle dépendants du temps : échec sous macOS | `tests/test_reprise.py` | correctif ERR-0015 | 2026-11-29 |
+| [ERR-0017](ERR-0017-index-des-decisions-incomplet.md) | Index des décisions arrêté à ADR-0276 | `decisions/README.md` | T102 | 2026-11-30 |
