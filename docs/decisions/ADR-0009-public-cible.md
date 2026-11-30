@@ -56,3 +56,4 @@ Le public prioritaire est celui des **journalistes et vérificateurs de faits**.
 | Date | Modification |
 | --- | --- |
 | 2026-10-26 | Création |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

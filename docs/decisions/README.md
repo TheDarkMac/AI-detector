@@ -300,3 +300,7 @@ Un ADR (*Architecture Decision Record*) consigne une décision, son contexte, **
 | [ADR-0283](ADR-0283-fichiers-de-l-equipe-rouge-au-depot.md) | Fichiers de l'équipe rouge petits, au dépôt, vérifiés par un test | Accepté | 2026-11-30 |
 | [ADR-0284](ADR-0284-contournements-publies-corriges-a-part.md) | Contournements publiés tels quels, corrigés à part | Accepté | 2026-11-30 |
 | [ADR-0285](ADR-0285-retouches-soignees-par-scripts-informes.md) | Retouches soignées faites par des scripts qui connaissent les règles | Accepté | 2026-11-30 |
+| [ADR-0286](ADR-0286-guide-de-l-utilisateur-dans-docs.md) | Guide de l'utilisateur en pages Markdown dans `docs/utilisateur/`, tenu d'accord avec l'outil par un test | Accepté | 2026-11-30 |
+| [ADR-0287](ADR-0287-mentions-au-rapport-et-par-vk-mentions.md) | Mentions d'avertissement résumées au rapport, entières par `vk --mentions` | Accepté | 2026-11-30 |
+| [ADR-0288](ADR-0288-responsabilite-par-la-licence.md) | Responsabilité en cas de faux positif : un constat factuel tiré de la licence, aucune clause propre au projet | Accepté | 2026-11-30 |
+| [ADR-0289](ADR-0289-aide-de-la-ligne-de-commande-en-francais.md) | Aide de la ligne de commande en français, codes de sortie compris ; erreurs de syntaxe d'argparse en anglais | Accepté | 2026-11-30 |

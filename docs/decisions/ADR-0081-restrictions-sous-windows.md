@@ -55,3 +55,4 @@ Option A, par `_travail/restrictions/windows.py` :
 | --- | --- |
 | 2026-10-27 | Création, statut « Proposé » |
 | 2026-10-27 | Validé par TheDarkMac pendant la revue de la PR de T14 : statut « Accepté » |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

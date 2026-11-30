@@ -1,6 +1,6 @@
 # Registre des arbitrages
 
-> Statut : **v1.15** ; v1.0 mergée avec T02, v1.1 avec T03, v1.2 avec T04, v1.3 avec T10, v1.4 avec T11, v1.5 avec T13, v1.6 avec T14, v1.7 avec T15, v1.8 avec T16, v1.9 avec T17, v1.10 avec T18, v1.11 avec T80, v1.12 avec T81, v1.13 avec le complément de T81, v1.14 avec T91, v1.15 proposée dans la PR de T100. Document vivant : toute modification est inscrite à l'historique (§7).
+> Statut : **v1.16** ; v1.0 mergée avec T02, v1.1 avec T03, v1.2 avec T04, v1.3 avec T10, v1.4 avec T11, v1.5 avec T13, v1.6 avec T14, v1.7 avec T15, v1.8 avec T16, v1.9 avec T17, v1.10 avec T18, v1.11 avec T80, v1.12 avec T81, v1.13 avec le complément de T81, v1.14 avec T91, v1.15 avec T100, v1.16 proposée dans la PR de T103. Document vivant : toute modification est inscrite à l'historique (§7).
 > Sources : [cahier des charges v0.1](../00-cahier-des-charges/cahier-des-charges-v0.1.md), §10 ; [analyse critique](../01-analyse/analyse-critique-cdc-v0.1.md), §6 et §8.
 > Tâche : T02. Date de rédaction : 2026-10-26.
 
@@ -62,7 +62,7 @@ Statuts : **Tranché** (ADR cité), **Reporté** (tâche citée), **Non tranché
 | Hors ligne ou connexion requise | Tranché | Hors ligne par défaut ; requêtes sortantes optionnelles | ADR-0010 |
 | Conservation, compte | Tranché | Aucun compte ; l'outil ne conserve aucun fichier. Portée de NF-17 en local : journal et horodatage optionnels, aucune trace par défaut (T03) ; réalisés en T91 (`--journal`, `--horodater`). | ADR-0010, ADR-0030, ADR-0260 à ADR-0263 |
 | Pays visés | Tranché | Union européenne, RGPD | ADR-0020 |
-| Responsabilité en cas de faux positif, mentions | Reporté | Question juridique hors du ressort de l'assistant ; l'outil ne délivre aucun verdict (ADR-0018) et ne vise pas l'enseignement (ADR-0009). Mentions rédigées en T103. | T103 |
+| Responsabilité en cas de faux positif, mentions | Tranché (T103) | Constat factuel tiré de la licence Apache-2.0 (sections 7 et 8), aucune clause propre au projet, pas un avis juridique ; mentions résumées dans l'avertissement du rapport, entières par `vk --mentions` et dans `docs/utilisateur/mentions.md`. L'outil ne délivre aucun verdict (ADR-0018) et ne vise pas l'enseignement (ADR-0009). | ADR-0287, ADR-0288 |
 | Anonymisation des marques (F-90) | Tranché | Hors périmètre | ADR-0014 |
 
 ### Qualité
@@ -245,3 +245,4 @@ Les six questions du §8 de l'analyse restent sans réponse au 2026-10-26. Les d
 | 2026-11-23 | 1.13 | A-24 tranché (§3, ADR-0252 à ADR-0254) | T81 (complément) |
 | 2026-11-25 | 1.14 | Conservation réalisée (§2), A-49 tranché pour la trace (§3), portée de « consultation » dans NF-17 (§4) | T91 |
 | 2026-11-25 | 1.15 | Constitution du corpus tranchée (ADR-0272 à ADR-0276) ; statut mis à jour (la v1.14 y était encore proposée) | T100 |
+| 2026-11-30 | 1.16 | Responsabilité en cas de faux positif et mentions tranchées (ADR-0287, ADR-0288) | T103 |

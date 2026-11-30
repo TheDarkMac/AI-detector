@@ -1,6 +1,6 @@
 # Données personnelles : analyse des traitements au regard du RGPD
 
-> Statut : **v1.0**, proposée dans la PR de T92. Document vivant : toute tâche qui ajoute un traitement (une écriture, une donnée gardée, une requête sortante) met à jour le §4 dans sa PR et l'inscrit à l'historique (§7).
+> Statut : **v1.1** ; v1.0 mergée avec T92, v1.1 proposée dans la PR de T103. Document vivant : toute tâche qui ajoute un traitement (une écriture, une donnée gardée, une requête sortante) met à jour le §4 dans sa PR et l'inscrit à l'historique (§7).
 
 NF-13, reformulée par [ADR-0020](../decisions/ADR-0020-langue-et-cadre-legal.md) : l'outil respecte la réglementation de l'Union européenne sur les données personnelles, le règlement (UE) 2016/679 (RGPD). Elle se vérifie par analyse ([ADR-0024](../decisions/ADR-0024-methode-de-verification.md)) : ce document recense ce que l'outil fait des données personnelles et le confronte aux principes du règlement ([ADR-0267](../decisions/ADR-0267-analyse-des-traitements-rgpd.md)). Les mentions destinées à l'utilisateur sont à T103.
 
@@ -64,7 +64,7 @@ Sans `--rapport`, `--journal` ni `--horodater`, une analyse n'écrit rien et n'e
 
 ## 6. Ce qui reste
 
-- **T103** : mentions destinées à l'utilisateur, tirées du §5 (colonne « Ce qui revient à l'utilisateur ») : base légale et information des personnes, durée de conservation des rapports et du journal, choix de l'autorité d'horodatage, traces hors de l'outil et comment les limiter (ADR-0266).
+- ~~T103~~ : fait. Les mentions (`vk --mentions`, [`docs/utilisateur/mentions.md`](../utilisateur/mentions.md)) et le guide ([`docs/utilisateur/donnees-et-traces.md`](../utilisateur/donnees-et-traces.md), §6 et §7) reprennent la colonne « Ce qui revient à l'utilisateur » du §5, et disent comment limiter les traces hors de l'outil (ADR-0266, ADR-0286, ADR-0287).
 - **Complément de T30** : requêtes RS-01 et RS-02, à ajouter au §4 avant leur livraison.
 - **Après la V1** : interface web locale, à examiner avec sa propre analyse.
 - Aucune relecture par un juriste n'a été faite. Elle n'est pas prévue par le découpage ; à décider par TheDarkMac.
@@ -74,3 +74,4 @@ Sans `--rapport`, `--journal` ni `--horodater`, une analyse n'écrit rien et n'e
 | Date | Version | Modification | Tâche |
 | --- | --- | --- | --- |
 | 2026-11-25 | 1.0 | Création | T92 |
+| 2026-11-30 | 1.1 | §6 : mentions destinées à l'utilisateur rédigées | T103 |

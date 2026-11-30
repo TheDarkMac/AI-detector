@@ -44,3 +44,4 @@ Le glossaire définit la preuve comme un « élément vérifiable qui établit u
 | --- | --- |
 | 2026-10-26 | Création |
 | 2026-10-26 | Renvoi : glossaire du projet créé (`docs/glossaire.md`) ; une preuve exige un fondement de vérification dans le modèle (ADR-0058) (T11) |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

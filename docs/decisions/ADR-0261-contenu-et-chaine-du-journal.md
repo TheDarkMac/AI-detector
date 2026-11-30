@@ -72,3 +72,4 @@ Option A. Le journal est un fichier texte en UTF-8, une entrée par ligne, chaqu
 | Date | Modification |
 | --- | --- |
 | 2026-11-25 | Création |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

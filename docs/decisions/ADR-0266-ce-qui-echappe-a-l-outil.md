@@ -49,3 +49,4 @@ L'énoncé ne donne aucun conseil pour effacer ces traces : la manière dépend 
 | Date | Modification |
 | --- | --- |
 | 2026-11-25 | Création |
+| 2026-11-30 | Renvoi : comment limiter les traces hors de l'outil, par shell et par système, dans `docs/utilisateur/donnees-et-traces.md`, §7 (T103, ADR-0286) |

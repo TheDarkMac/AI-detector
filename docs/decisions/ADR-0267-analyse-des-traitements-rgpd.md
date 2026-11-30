@@ -49,3 +49,4 @@ Option A. [`docs/verification/donnees-personnelles.md`](../verification/donnees-
 | Date | Modification |
 | --- | --- |
 | 2026-11-25 | Création |
+| 2026-11-30 | Renvoi : mentions destinées à l'utilisateur rédigées (T103, ADR-0287) ; NF-13 réalisée |

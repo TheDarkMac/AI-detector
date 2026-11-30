@@ -70,3 +70,4 @@ Option A. Précisions de l'assistant :
 | Date | Modification |
 | --- | --- |
 | 2026-11-17 | Création ; option choisie par TheDarkMac au début de T80 |
+| 2026-11-30 | Renvoi : valeur par défaut de `$OutputEncoding` vérifiée sur la page de Microsoft le 2026-11-30 (UTF-8 sous PowerShell 7, ASCII sous Windows PowerShell 5.1) ; guide de l'utilisateur, `docs/utilisateur/utiliser-l-outil.md`, §3 (T103, ADR-0286) |

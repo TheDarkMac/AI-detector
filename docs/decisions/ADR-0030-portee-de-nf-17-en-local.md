@@ -54,3 +54,4 @@ NF-17 est reformulée pour le projet : « Le rapport porte toujours la date et l
 | Date | Modification |
 | --- | --- |
 | 2026-10-26 | Création |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

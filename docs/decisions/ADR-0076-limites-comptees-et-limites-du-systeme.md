@@ -54,3 +54,4 @@ Option A. Le contexte d'un module compte ses résultats, les octets qu'il décom
 | Date | Modification |
 | --- | --- |
 | 2026-10-27 | Création |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

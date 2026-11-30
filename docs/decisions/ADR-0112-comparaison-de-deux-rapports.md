@@ -59,3 +59,4 @@ Option A.
 | --- | --- |
 | 2026-10-28 | Création, statut « Proposé » |
 | 2026-10-28 | Validé par TheDarkMac au début de T20, la PR de T18 ayant été mergée sans changement de statut (ERR-0007) : statut « Accepté » |
+| 2026-11-30 | Renvoi : natures d'écart et codes dans le guide de l'utilisateur et dans `vk --help` (T103, ADR-0286, ADR-0289) |
