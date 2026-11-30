@@ -128,6 +128,7 @@ Sur le corpus de référence (tableau ci-dessus), R-PAGESPDF-001 et R-PAGESPDF-0
 - Seul `FlateDecode` est décodé ; un flux de contenu codé autrement arrête la lecture de sa page (analyse non menée, `format_partiel`).
 - L'interprétation s'arrête quand il ne reste plus que 262 144 objets du budget du module, pour que les observations déjà faites soient envoyées ; les pages suivantes ne sont pas lues, et `pagespdf.pages_lues` le dit. Au plus 4 096 pages et 65 536 textes par page.
 - Document chiffré : rien n'est déchiffré ([ADR-0126](../decisions/ADR-0126-pdf-chiffre.md)), aucune page n'est interprétée.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-016` : un PDF retouché rendu en pages d'images (Ghostscript, `pdfimage8`) n'a plus de texte à mesurer ; `ER-017` : réécrit par Ghostscript (`pdfwrite`), un texte écrit en codes hors de la plage de sa police n'est plus vu, la police étant découpée de nouveau ; `ER-018` : réécrit par pdftocairo, le texte que le rectangle cachait disparaît, et avec lui l'indice modéré du cache (R-PAGESPDF-002) ; `ER-020` : le même texte reposé sur un rectangle blanc d'un PDF authentique, sans rien changer à l'affichage, donne un indice modéré de retouche, le texte reposé n'étant pas comparé au texte caché. Tenu, `ER-019` : réécrits par Ghostscript, le cache, la superposition et les deux sous-ensembles d'une police restent vus.
 
 ## Sécurité
 
@@ -140,3 +141,4 @@ Mêmes protections que le lecteur PDF du projet : lecture stricte, aucune exécu
 | 2026-11-17 | 0.1.0 | Création |
 | 2026-11-17 | 0.1.0 | Parcours de l'arbre des pages déplacé dans le lecteur PDF, partagé avec `actifspdf` (T52, ADR-0221) ; rien ne change de ce que le module lit ni observe |
 | 2026-11-19 | 0.1.0 | Lecture des polices et tables des 14 polices standard déplacées dans `_lecture/polices.py` et `_lecture/_polices14.py`, partagées avec `caracteres` (complément de T53, ADR-0243) ; rien ne change de ce que le module lit ni observe |
+| 2026-11-30 | 0.1.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

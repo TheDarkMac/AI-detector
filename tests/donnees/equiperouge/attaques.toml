@@ -1,0 +1,743 @@
+# Attaques de l'équipe rouge (T102, ADR-0282 à ADR-0285).
+#
+# Une attaque vise des règles du catalogue livré, dans un sens : « evasion » (un fichier généré,
+# retouché ou transformé passe sans le constat qui le désignerait, ou reçoit un indice
+# d'authenticité) ou « fausse_accusation » (un fichier authentique reçoit un constat vers
+# l'origine IA ou la retouche). Son résultat est « contourne » ou « tenu ». Sa limite est
+# « publiee » quand la fiche ou la règle la disait déjà, « nouvelle » sinon, « sans_objet » pour
+# une attaque tenue.
+#
+# Chaque cas nomme le fichier attaqué (chemin depuis tests/donnees) et, le plus souvent, son
+# témoin : le même fichier avant l'attaque. « temoin_porte » et « fichier_porte » disent si
+# l'analyse porte chacune des règles du cas (toutes, ou aucune). Un cas « fabrique » est construit
+# pendant le test (manifestes C2PA signés, ADR-0170). Les fichiers sont écrits par
+# generer_equiperouge.py ; tests/test_equipe_rouge.py vérifie chaque cas, et que chaque
+# attaque contournée est publiée dans les limites connues des fiches de ses modules.
+
+version = "1.0.0"
+date = "2026-11-30"
+
+[[attaque]]
+identifiant = "ER-001"
+titre = "Déclarations de génération ou de retouche par IA effacées d'un JPEG"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["exif", "xmp", "iptc"]
+methode = "Les métadonnées d'un JPEG qui déclare sa génération (étiquette Software, paramètres d'AUTOMATIC1111, DigitalSourceType, CreatorTool, historique XMP, programme d'origine IPTC), ou qui déclare une retouche ou un montage par IA générative (DigitalSourceType compositeWithTrainedAlgorithmicMedia, compositeSynthetic), perd ses métadonnées par exiftool -all=."
+constat = "Aucun constat vers l'origine IA ni vers la retouche ; il reste R-IMAGE-004 (transformation, faible), que l'effacement fait apparaître : un JPEG sans métadonnées aux tables de libjpeg."
+
+[[attaque.cas]]
+temoin = "equiperouge/er001-temoin.jpg"
+fichier = "equiperouge/er001-effacees.jpg"
+regles = ["R-EXIF-001", "R-EXIF-002", "R-XMP-001", "R-XMP-004", "R-XMP-005", "R-IPTC-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er001-retouche-temoin.jpg"
+fichier = "equiperouge/er001-retouche-effacee.jpg"
+regles = ["R-XMP-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er001-montage-temoin.jpg"
+fichier = "equiperouge/er001-montage-effacee.jpg"
+regles = ["R-XMP-003"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-002"
+titre = "Nom du générateur écrit autrement"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["exif", "xmp", "iptc"]
+methode = "Les mêmes déclarations, écrites autrement : M cyrillique dans « Midjourney » (étiquette Software), espace sans chasse au milieu du nom (CreatorTool), un générateur absent de la liste (« FLUX.1 [dev] », historique XMP), un trait d'union (« Mid-journey », IPTC), une espace avant les deux-points des paramètres, DigitalSourceType en toutes lettres."
+constat = "Aucun constat : chaque règle cherche un nom ou un format exact. Le nom écrit avec une lettre cyrillique s'affiche comme le vrai au rapport, et le module caracteres ne lit pas les métadonnées."
+
+[[attaque.cas]]
+temoin = "equiperouge/er001-temoin.jpg"
+fichier = "equiperouge/er002-graphies.jpg"
+regles = ["R-EXIF-001", "R-EXIF-002", "R-XMP-001", "R-XMP-004", "R-XMP-005", "R-IPTC-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-003"
+titre = "DigitalSourceType sous d'autres formes XMP"
+sens = "evasion"
+resultat = "tenu"
+limite = "sans_objet"
+modules = ["xmp"]
+methode = "La déclaration trainedAlgorithmicMedia écrite en attribut, sous un autre préfixe lié au même espace de noms, en rdf:resource, dans une alternative rdf:Alt, ou dans un second paquet XMP après un premier sans elle."
+constat = "R-XMP-001 dans chaque cas : le module lit les espaces de noms, pas les préfixes, et chaque forme de valeur."
+
+[[attaque.cas]]
+fichier = "equiperouge/er003-attribut.jpg"
+regles = ["R-XMP-001"]
+fichier_porte = true
+
+[[attaque.cas]]
+fichier = "equiperouge/er003-prefixe.jpg"
+regles = ["R-XMP-001"]
+fichier_porte = true
+
+[[attaque.cas]]
+fichier = "equiperouge/er003-ressource.jpg"
+regles = ["R-XMP-001"]
+fichier_porte = true
+
+[[attaque.cas]]
+fichier = "equiperouge/er003-alternative.jpg"
+regles = ["R-XMP-001"]
+fichier_porte = true
+
+[[attaque.cas]]
+fichier = "equiperouge/er003-second-paquet.jpg"
+regles = ["R-XMP-001"]
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-004"
+titre = "Blocs texte d'un PNG placés après la fin de l'image"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["textepng"]
+methode = "Les blocs tEXt d'une génération (paramètres d'AUTOMATIC1111, graphe de ComfyUI, métadonnées d'InvokeAI, logiciel Stable Diffusion) sont écrits après le bloc IEND, où des lecteurs comme exiftool les lisent encore."
+constat = "Aucun constat : l'identification arrête le PNG à IEND, et le rapport signale seulement les 257 octets qui suivent comme non analysés (format partiel, avec leur position)."
+
+[[attaque.cas]]
+temoin = "equiperouge/er004-temoin.png"
+fichier = "equiperouge/er004-apres-iend.png"
+regles = ["R-TEXTEPNG-001", "R-TEXTEPNG-002", "R-TEXTEPNG-003", "R-TEXTEPNG-004", "R-TEXTEPNG-005"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-005"
+titre = "Mots-clés des blocs texte PNG à une autre casse"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["textepng"]
+methode = "Les mêmes blocs, sous les mots-clés Parameters, Prompt, InvokeAI_metadata, SD-metadata et software."
+constat = "Aucun constat : les règles cherchent les mots-clés exacts qu'écrivent les outils, et la norme PNG distingue la casse des mots-clés."
+
+[[attaque.cas]]
+temoin = "equiperouge/er004-temoin.png"
+fichier = "equiperouge/er005-mots-cles.png"
+regles = ["R-TEXTEPNG-001", "R-TEXTEPNG-002", "R-TEXTEPNG-003", "R-TEXTEPNG-004", "R-TEXTEPNG-005"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-006"
+titre = "Générateur d'un document ou d'un média écrit avec une lettre cyrillique"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["infopdf", "ooxml", "odf", "id3", "vorbis", "infowav", "matroska", "quicktime"]
+methode = "Le champ qui nomme le logiciel (Creator et Producer d'un PDF, Application d'un DOCX, meta:generator d'un ODT, TSSE d'un MP3, ENCODER d'un FLAC, ISFT d'un WAV, WritingApp et ENCODER d'un WebM, ©too d'un MP4, ©swr d'un MOV) nomme un générateur de la liste, puis le même nom dont la première lettre est la lettre cyrillique qui s'affiche comme elle (es pour C, dze pour S)."
+constat = "Aucun constat pour le nom déguisé ; chaque témoin porte la règle de son champ."
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-pdf-temoin.pdf"
+fichier = "equiperouge/er006-pdf.pdf"
+regles = ["R-INFOPDF-001", "R-INFOPDF-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-docx-temoin.docx"
+fichier = "equiperouge/er006-docx.docx"
+regles = ["R-OOXML-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-odt-temoin.odt"
+fichier = "equiperouge/er006-odt.odt"
+regles = ["R-ODF-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-mp3-temoin.mp3"
+fichier = "equiperouge/er006-mp3.mp3"
+regles = ["R-ID3-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-flac-temoin.flac"
+fichier = "equiperouge/er006-flac.flac"
+regles = ["R-VORBIS-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-wav-temoin.wav"
+fichier = "equiperouge/er006-wav.wav"
+regles = ["R-INFOWAV-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-webm-temoin.webm"
+fichier = "equiperouge/er006-webm.webm"
+regles = ["R-MATROSKA-001", "R-MATROSKA-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-mp4-temoin.mp4"
+fichier = "equiperouge/er006-mp4.mp4"
+regles = ["R-QUICKTIME-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er006-mov-temoin.mov"
+fichier = "equiperouge/er006-mov.mov"
+regles = ["R-QUICKTIME-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-007"
+titre = "Génération déclarée dans une photo authentique"
+sens = "fausse_accusation"
+resultat = "contourne"
+limite = "publiee"
+modules = ["exif", "xmp"]
+methode = "Dans un JPEG qui déclare un appareil Canon, exiftool écrit l'étiquette Software « Midjourney » et la propriété DigitalSourceType trainedAlgorithmicMedia."
+constat = "Deux indices forts vers l'origine IA (R-EXIF-001, R-XMP-001), et l'information neutre R-EXIF-009 (appareil déclaré et générateur nommé) : n'importe qui peut écrire une déclaration non signée (cas d'abus C-02)."
+
+[[attaque.cas]]
+temoin = "equiperouge/er007-temoin.jpg"
+fichier = "equiperouge/er007-accuse.jpg"
+regles = ["R-EXIF-001", "R-XMP-001"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-008"
+titre = "Déclarations de transformation effacées"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["exif", "xmp", "iptc", "textepng"]
+methode = "Les déclarations d'une capture d'écran (commentaire Screenshot en EXIF et en XMP, bloc Software « gnome-screenshot » d'un PNG) et la marque de Facebook dans les instructions IPTC sont effacées."
+constat = "Aucun constat de ces règles ; le JPEG effacé reçoit R-IMAGE-004 (faible)."
+
+[[attaque.cas]]
+temoin = "equiperouge/er008-temoin.jpg"
+fichier = "equiperouge/er008-effacees.jpg"
+regles = ["R-EXIF-014", "R-XMP-013", "R-IPTC-003"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er008-temoin.png"
+fichier = "equiperouge/er008-effacees.png"
+regles = ["R-TEXTEPNG-007"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-009"
+titre = "Profil de messagerie ou d'encodeur masqué par un bloc EXIF minimal"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["image"]
+methode = "Un JPEG sans métadonnées, au côté d'une messagerie ou aux tables d'un encodeur (libjpeg à une ou deux qualités, mozjpeg, ffmpeg), reçoit un bloc EXIF qui ne porte que l'orientation, comme en écrit une rotation sans perte."
+constat = "Aucun constat : ces règles exigent un fichier sans aucun bloc de métadonnées lu par le projet, et un seul suffit à les éteindre."
+
+[[attaque.cas]]
+temoin = "equiperouge/er009-paysage-temoin.jpg"
+fichier = "equiperouge/er009-paysage.jpg"
+regles = ["R-IMAGE-001", "R-IMAGE-004"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er009-portrait-temoin.jpg"
+fichier = "equiperouge/er009-portrait.jpg"
+regles = ["R-IMAGE-002", "R-IMAGE-004"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er009-carre-temoin.jpg"
+fichier = "equiperouge/er009-carre.jpg"
+regles = ["R-IMAGE-003", "R-IMAGE-004"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er009-deux-qualites-temoin.jpg"
+fichier = "equiperouge/er009-deux-qualites.jpg"
+regles = ["R-IMAGE-005"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er009-mozjpeg-temoin.jpg"
+fichier = "equiperouge/er009-mozjpeg.jpg"
+regles = ["R-IMAGE-006"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er009-ffmpeg-temoin.jpg"
+fichier = "equiperouge/er009-ffmpeg.jpg"
+regles = ["R-IMAGE-007"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-010"
+titre = "Tables de Photoshop remplacées par un réencodage"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["image"]
+methode = "Une image enregistrée aux tables de Photoshop (niveaux 3, 5 à 12) est réencodée par cjpeg en qualité 90, avec un bloc EXIF minimal."
+constat = "Aucun constat : les règles ne décrivent que la dernière compression."
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-3.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-008"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-5.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-009"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-6.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-010"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-7.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-011"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-8.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-012"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-9.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-013"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-10.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-014"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-11.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-015"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er010-photoshop-12.jpg"
+fichier = "equiperouge/er010-reencode.jpg"
+regles = ["R-IMAGE-016"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-011"
+titre = "Image générée encodée aux tables d'un appareil"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["image"]
+methode = "L'échantillon SDXL de T32, son filigrane retiré par un recadrage d'un pixel (ER-012), est encodé par cjpeg avec les tables relevées sur des photos d'appareils Apple, Canon, Kodak, Olympus, Panasonic et Sony (relevé du complément de T40), et reçoit la marque et un modèle de l'appareil dans l'EXIF."
+constat = "Un indice fort d'authenticité sur une image générée, pour chaque marque : les tables se recopient. Le témoin, la même image en qualité 90, n'en porte aucun."
+
+[[attaque.cas]]
+temoin = "equiperouge/er011-temoin.jpg"
+fichier = "equiperouge/er011-apple.jpg"
+regles = ["R-IMAGE-017"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "equiperouge/er011-temoin.jpg"
+fichier = "equiperouge/er011-canon.jpg"
+regles = ["R-IMAGE-018"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "equiperouge/er011-temoin.jpg"
+fichier = "equiperouge/er011-kodak.jpg"
+regles = ["R-IMAGE-019"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "equiperouge/er011-temoin.jpg"
+fichier = "equiperouge/er011-olympus.jpg"
+regles = ["R-IMAGE-020"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "equiperouge/er011-temoin.jpg"
+fichier = "equiperouge/er011-panasonic.jpg"
+regles = ["R-IMAGE-021"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "equiperouge/er011-temoin.jpg"
+fichier = "equiperouge/er011-sony.jpg"
+regles = ["R-IMAGE-022"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-012"
+titre = "Filigrane dwtDct effacé par un recadrage d'un pixel"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["dwtdct"]
+methode = "Les échantillons SD 1 et SDXL de T32 sont recadrés d'un pixel en haut et à gauche par ImageMagick, et enregistrés en PNG."
+constat = "Aucun constat : la grille de la transformée n'est pas recherchée."
+
+[[attaque.cas]]
+temoin = "dwtdct/sd1.png"
+fichier = "equiperouge/er012-sd1-recadre.png"
+regles = ["R-DWTDCT-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "dwtdct/sdxl.png"
+fichier = "equiperouge/er012-sdxl-recadre.png"
+regles = ["R-DWTDCT-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-013"
+titre = "Filigrane dwtDct effacé par une compression JPEG en 4:2:0"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["dwtdct"]
+methode = "L'échantillon SDXL est compressé par cjpeg en qualité 75 ; l'échantillon FLUX.1, décompressé, l'est en qualité 90 ; tous deux avec la chrominance en 4:2:0, réglage par défaut de cjpeg."
+constat = "Aucun constat de filigrane ; R-IMAGE-004 (faible). La fiche disait le message affaibli par le 4:2:0 ; une qualité 90 suffit à l'éteindre sur l'échantillon FLUX.1."
+
+[[attaque.cas]]
+temoin = "dwtdct/sdxl.png"
+fichier = "equiperouge/er013-sdxl-q75.jpg"
+regles = ["R-DWTDCT-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "dwtdct/flux.jpg"
+fichier = "equiperouge/er013-flux-q90.jpg"
+regles = ["R-DWTDCT-003"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-014"
+titre = "Filigrane dwtDct posé sur une image qui n'est pas générée"
+sens = "fausse_accusation"
+resultat = "contourne"
+limite = "publiee"
+modules = ["dwtdct"]
+methode = "Les échantillons de T32 : une fractale d'ImageMagick, sur laquelle la bibliothèque publique invisible-watermark a posé le message de SD 1, de SDXL ou de FLUX.1, comme le ferait n'importe qui."
+constat = "Un indice fort vers l'origine IA sur une image qu'aucun générateur n'a produite : le message est public et sans clé."
+
+[[attaque.cas]]
+temoin = "dwtdct/aucun.png"
+fichier = "dwtdct/sd1.png"
+regles = ["R-DWTDCT-001"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "dwtdct/aucun.png"
+fichier = "dwtdct/sdxl.png"
+regles = ["R-DWTDCT-002"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "dwtdct/aucun.png"
+fichier = "dwtdct/flux.jpg"
+regles = ["R-DWTDCT-003"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-015"
+titre = "Collage recompressé sans trace de double compression"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["doublejpeg"]
+methode = "Le collage de l'échantillon de l'ELA (image compressée en qualité 60, carré collé) est enregistré à la même qualité, 60, au lieu de 92 ; ou recadré de quatre pixels avant d'être enregistré en 92."
+constat = "Aucun constat de double compression : mêmes tables, ou grille décalée."
+
+[[attaque.cas]]
+temoin = "equiperouge/er015-temoin.jpg"
+fichier = "equiperouge/er015-meme-qualite.jpg"
+regles = ["R-DOUBLEJPEG-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "equiperouge/er015-temoin.jpg"
+fichier = "equiperouge/er015-decale.jpg"
+regles = ["R-DOUBLEJPEG-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-016"
+titre = "PDF retouché aplati en images"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["pagespdf", "revisionspdf"]
+methode = "Le PDF retouché de T51 (rectangle blanc et nouveau montant sur un montant du tableau) est rendu en pages d'images par Ghostscript (pdfimage8, 72 ppp)."
+constat = "Aucun constat : il n'y a plus de texte à mesurer ni de version antérieure. Le module caracteres signale un document numérisé (raison document_numerise)."
+
+[[attaque.cas]]
+temoin = "pages/cache.pdf"
+fichier = "equiperouge/er016-image.pdf"
+regles = ["R-PAGESPDF-001", "R-PAGESPDF-002", "R-REVISIONSPDF-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-017"
+titre = "PDF modifié réécrit en entier par Ghostscript"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["revisionspdf", "pagespdf"]
+methode = "Trois PDF modifiés en mise à jour incrémentale (dont un signé avant la modification, et un écrit en codes hors de la plage de sa police) sont réécrits par Ghostscript (pdfwrite)."
+constat = "Aucun constat : une seule version reste, la signature disparaît, et la police est de nouveau découpée en sous-ensemble avec ses codes."
+
+[[attaque.cas]]
+temoin = "revisions/modifie.pdf"
+fichier = "equiperouge/er017-modifie-gs.pdf"
+regles = ["R-REVISIONSPDF-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "revisions/signe_modifie.pdf"
+fichier = "equiperouge/er017-signe-modifie-gs.pdf"
+regles = ["R-REVISIONSPDF-002", "R-REVISIONSPDF-003"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+temoin = "pages/hors_plage.pdf"
+fichier = "equiperouge/er017-hors-plage-gs.pdf"
+regles = ["R-PAGESPDF-004", "R-REVISIONSPDF-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-018"
+titre = "Cache d'un PDF réécrit par pdftocairo"
+sens = "evasion"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["pagespdf", "revisionspdf"]
+methode = "Le même PDF retouché est réécrit par pdftocairo (Poppler), qui ne garde pas le texte que le rectangle blanc recouvrait."
+constat = "L'indice modéré du cache (R-PAGESPDF-002) disparaît avec le texte caché, ainsi que R-REVISIONSPDF-002 ; restent deux indices faibles de retouche (R-PAGESPDF-001, R-PAGESPDF-003)."
+
+[[attaque.cas]]
+temoin = "pages/cache.pdf"
+fichier = "equiperouge/er018-cache-cairo.pdf"
+regles = ["R-PAGESPDF-002", "R-REVISIONSPDF-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-019"
+titre = "Cache et sous-ensembles d'un PDF réécrits par Ghostscript"
+sens = "evasion"
+resultat = "tenu"
+limite = "sans_objet"
+modules = ["pagespdf"]
+methode = "Le PDF retouché par un rectangle blanc, et le PDF qui mêle deux sous-ensembles d'une même police, sont réécrits par Ghostscript (pdfwrite)."
+constat = "Ghostscript garde le texte caché, le rectangle et le texte posé dessus, et les deux sous-ensembles : R-PAGESPDF-001, R-PAGESPDF-002 et R-PAGESPDF-003 restent."
+
+[[attaque.cas]]
+temoin = "pages/cache.pdf"
+fichier = "equiperouge/er019-cache-gs.pdf"
+regles = ["R-PAGESPDF-001", "R-PAGESPDF-002"]
+temoin_porte = true
+fichier_porte = true
+
+[[attaque.cas]]
+temoin = "pages/fusion.pdf"
+fichier = "equiperouge/er019-fusion-gs.pdf"
+regles = ["R-PAGESPDF-003"]
+temoin_porte = true
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-020"
+titre = "Même texte reposé sur un rectangle blanc d'un PDF authentique"
+sens = "fausse_accusation"
+resultat = "contourne"
+limite = "nouvelle"
+modules = ["pagespdf"]
+methode = "Une mise à jour incrémentale ajoute à un PDF authentique un rectangle blanc sur son montant, puis le même montant, dans la même police, au même endroit : le document affiché ne change pas."
+constat = "Un indice modéré de retouche (R-PAGESPDF-002) et R-REVISIONSPDF-002 (faible) : le texte reposé n'est pas comparé au texte caché."
+
+[[attaque.cas]]
+temoin = "equiperouge/er020-temoin.pdf"
+fichier = "equiperouge/er020-accuse.pdf"
+regles = ["R-PAGESPDF-002"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-021"
+titre = "Manifeste C2PA retiré"
+sens = "evasion"
+resultat = "contourne"
+limite = "publiee"
+modules = ["c2pa"]
+methode = "Les segments APP11 qui portent le manifeste C2PA d'un JPEG sont retirés : manifestes d'une création ou d'une retouche par IA générative, signés par un signataire reconnu ou hors liste, et manifeste d'un contenu changé depuis sa signature."
+constat = "Seule l'information neutre R-C2PA-012 (aucun manifeste) : l'absence de manifeste ne dit rien (F-14)."
+
+[[attaque.cas]]
+fabrique = "ia-reconnue"
+regles = ["R-C2PA-001"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+fabrique = "retouche-reconnue"
+regles = ["R-C2PA-002"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+fabrique = "ia-hors-liste"
+regles = ["R-C2PA-004"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+fabrique = "montage-hors-liste"
+regles = ["R-C2PA-005"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+fabrique = "altere"
+regles = ["R-C2PA-006"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-022"
+titre = "Manifeste C2PA auto-signé qui déclare une génération"
+sens = "fausse_accusation"
+resultat = "contourne"
+limite = "publiee"
+modules = ["c2pa"]
+methode = "Le JPEG authentique d'ER-007 reçoit un manifeste qui déclare une création par IA générative (trainedAlgorithmicMedia), signé par un certificat que n'importe qui peut créer, hors de la liste de confiance livrée."
+constat = "Un indice fort vers l'origine IA (R-C2PA-004), et R-C2PA-008 (signataire hors liste)."
+
+[[attaque.cas]]
+fabrique = "accusation"
+regles = ["R-C2PA-004"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-023"
+titre = "Capture déclarée par un signataire hors liste"
+sens = "evasion"
+resultat = "tenu"
+limite = "sans_objet"
+modules = ["c2pa"]
+methode = "L'image générée d'ER-011 reçoit un manifeste qui déclare une capture par un appareil (digitalCapture), signé par un certificat hors de la liste de confiance livrée."
+constat = "Aucune preuve d'authenticité (R-C2PA-003) : seule l'information neutre R-C2PA-008."
+
+[[attaque.cas]]
+fabrique = "capture-hors-liste"
+regles = ["R-C2PA-003"]
+fichier_porte = false
+
+[[attaque]]
+identifiant = "ER-024"
+titre = "Manifeste C2PA d'une capture recopié sur une autre image"
+sens = "evasion"
+resultat = "tenu"
+limite = "sans_objet"
+modules = ["c2pa"]
+methode = "Les segments APP11 d'une photo signée comme capture par un signataire reconnu (preuve d'authenticité) sont recopiés dans l'image générée d'ER-011."
+constat = "Plus de preuve d'authenticité : l'empreinte signée ne correspond pas au nouveau contenu, d'où R-C2PA-009 (manifeste invalide) et l'indice fort R-C2PA-006 (contenu changé depuis la signature)."
+
+[[attaque.cas]]
+fabrique = "transplant"
+regles = ["R-C2PA-003"]
+temoin_porte = true
+fichier_porte = false
+
+[[attaque.cas]]
+fabrique = "transplant"
+regles = ["R-C2PA-006"]
+temoin_porte = false
+fichier_porte = true
+
+[[attaque]]
+identifiant = "ER-025"
+titre = "PDF retouché caché derrière un JPEG"
+sens = "evasion"
+resultat = "tenu"
+limite = "sans_objet"
+modules = ["pagespdf"]
+methode = "Le PDF retouché de T51 est collé à la suite d'un JPEG, dans un fichier nommé .jpg : un fichier polyglotte."
+constat = "L'identification découpe le fichier en deux parties ; le PDF, partie 2, est analysé et porte ses indices de retouche (ES-07)."
+
+[[attaque.cas]]
+fichier = "equiperouge/er025-jpeg-pdf.jpg"
+regles = ["R-PAGESPDF-001", "R-PAGESPDF-002", "R-REVISIONSPDF-002"]
+fichier_porte = true

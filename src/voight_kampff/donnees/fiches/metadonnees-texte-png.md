@@ -118,6 +118,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Les textes « Raw profile type exif / xmp / iptc » écrits en hexadécimal par ImageMagick sont observés comme du texte, sans être décodés vers EXIF, XMP ou IPTC.
 - Une compression inconnue, un flux invalide ou un drapeau de compression invalide rendent le bloc non mené (format partiel) ; les autres blocs sont lus.
 - Le bloc `tIME` (date de dernière modification) n'est pas un bloc texte : il n'est pas lu en T20.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-004` : les blocs d'une génération écrits après `IEND` ne sont pas lus ; le rapport signale seulement les octets qui suivent la fin de l'image comme non analysés (format partiel) ; `ER-005` : les mots-clés à une autre casse (`Parameters`, `Prompt`, `software`) ne sont pas reconnus, la norme PNG distinguant la casse ; `ER-008` : le bloc Software « gnome-screenshot » effacé.
 
 ## Sécurité
 
@@ -133,3 +134,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | Direction transformation permise : indice de transfert du catalogue sur ses observations, `R-TEXTEPNG-007` (T24, ADR-0153 à ADR-0157) ; code du module inchangé |
 | 2026-11-14 | 0.4.0 | Textes libres marqués `texte_libre` ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
+| 2026-11-30 | 0.4.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

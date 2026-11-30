@@ -110,6 +110,7 @@ Sur le corpus de référence, la règle se déclenche sur 27 des 609 JPEG authen
 - **Qualité antérieure** : seules les tables de luminance de libjpeg, en huit bits, sont essayées ; plusieurs qualités voisines ont souvent les mêmes pas aux 9 premières fréquences (49 à 51 par exemple), d'où une liste.
 - **JPEG non lus** : codage arithmétique, procédés sans perte et hiérarchique, précision de douze bits, hauteur donnée par un segment DNL, tables de Huffman absentes (JPEG d'une vidéo MJPEG qui compte sur les tables par défaut) : analyse non menée, format partiel. Des données entropiques qui manquent avant la fin de la région : fichier tronqué si le fichier s'arrête, format partiel sinon. Les composantes RGB ou CMJN sans transformation de couleur sont lues comme des composantes ordinaires : la première est examinée.
 - **Coefficients** : un coefficient déquantifié au-delà de ±2^15 est borné, comme les entiers de 16 bits de libjpeg ; les numéros des marqueurs RSTn ne sont pas vérifiés.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-015` : un collage enregistré à la qualité de l'original (60 puis 60), ou recadré de quatre pixels avant d'être enregistré, ne laisse pas de trace.
 
 ## Sécurité
 
@@ -123,3 +124,4 @@ Sur le corpus de référence, la règle se déclenche sur 27 des 609 JPEG authen
 | Date | Version du module | Modification |
 | --- | --- | --- |
 | 2026-11-15 | 0.1.0 | Création (T41, ADR-0185 à ADR-0190) |
+| 2026-11-30 | 0.1.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

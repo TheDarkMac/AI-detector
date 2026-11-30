@@ -51,3 +51,4 @@ Les règles, les seuils, leur procédure de calibrage, leurs taux d'erreur et le
 | 2026-10-26 | Création |
 | 2026-10-27 | Réalisé en T15 : chaque règle porte au moins une limite connue ; catalogue public, consultable par `vk --regles` (ADR-0084, ADR-0086) |
 | 2026-11-25 | Réalisé en T95 : fiches livrées dans le paquet, `vk --fiche MODULE` ; détail d'une règle par `vk --regle IDENTIFIANT` ; fiche citée par la couverture du rapport (ADR-0268 à ADR-0271) |
+| 2026-11-30 | Réalisé en T102 : 25 attaques de l'équipe rouge, chaque contournement cité dans les limites connues des fiches et décrit dans `docs/verification/equipe-rouge.md` ([ADR-0284](ADR-0284-contournements-publies-corriges-a-part.md)) |

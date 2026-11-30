@@ -114,6 +114,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Langue d'une balise (`TagLanguage`) et type de cible (`TargetTypeValue`) non observés.
 - Un élément de taille inconnue autre qu'un `Cluster`, ou un enfant de taille inconnue dans un `Cluster`, arrête le parcours (format partiel).
 - Un élément mal formé dans `Info` ou `Tags` arrête la lecture de cet élément (non menée) ; une balise sans nom est non menée.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-006` : le nom du générateur dans WritingApp et dans la balise ENCODER, écrit avec une lettre cyrillique qui s'affiche comme la latine, n'est pas reconnu.
 
 ## Sécurité
 
@@ -128,3 +129,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Directions origine IA permises : règles du catalogue sur ses observations (T22, ADR-0142, ADR-0146) |
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | Lieux et textes libres marqués ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
+| 2026-11-30 | 0.3.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

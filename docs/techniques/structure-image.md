@@ -139,6 +139,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Une table dégénérée, toute à 1 ou toute à 255, est écrite par plusieurs encodeurs ; elle est attribuée à libjpeg, premier essayé (ADR-0183).
 - L'empreinte ne distingue pas deux tables égales écrites à deux précisions ; elle change si l'ordre des identifiants ou une seule valeur changent.
 - Un segment SOF, `IHDR` ou `VP8*` trop court, ou un `VP8L` sans signature, rendent l'analyse non menée (format partiel) ; un DQT de précision ou d'identifiant invalide aussi, les tables lues jusque-là restant observées.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-009` : un bloc EXIF qui ne porte que l'orientation suffit à éteindre les indices de messagerie et d'encodeur (R-IMAGE-001 à R-IMAGE-007), qui exigent un fichier sans aucun bloc de métadonnées lu par le projet ; `ER-010` : un réencodage remplace les tables de Photoshop ; `ER-011` : une image générée encodée par cjpeg aux tables relevées d'un appareil (Apple, Canon, Kodak, Olympus, Panasonic, Sony) reçoit un indice fort d'authenticité.
 
 ## Sécurité
 
@@ -152,3 +153,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-14 | 0.1.0 | Création (T24, ADR-0153 à ADR-0157) |
 | 2026-11-14 | 0.2.0 | Tables connues : libjpeg à deux qualités, mozjpeg, ffmpeg ; empreinte des tables ; règles `R-IMAGE-005` à `R-IMAGE-007` (T40, ADR-0180 à ADR-0184) |
 | 2026-11-16 | 0.3.0 | Direction `authenticite` ; tables relevées de Photoshop et d'appareils, règles `R-IMAGE-008` à `R-IMAGE-022` au catalogue 0.9.0 (complément de T40, ADR-0191 à ADR-0196) |
+| 2026-11-30 | 0.3.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

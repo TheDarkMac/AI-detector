@@ -472,11 +472,11 @@ methodes = ["test"]
 [[exigence]]
 id = "NF-09"
 etat = "realisee"
-taches = ["T17", "T20", "T101"]
+taches = ["T17", "T20", "T101", "T102"]
 methodes = ["test", "inspection"]
 justification = "Les fiches techniques se relisent ; les taux qu'elles publient sont mesurés par le banc, testé."
-preuve = ["docs/techniques/", "docs/verification/evaluations/README.md"]
-resultat = "Rubrique « Taux d'erreur » des 25 fiches écrite par le banc depuis le dernier rapport publié (évaluation après le correctif ERR-0015), accord vérifié par tests/test_taux_publies.py ; texte rédigé des rubriques à relire par TheDarkMac pendant la revue de la PR de T101."
+preuve = ["docs/techniques/", "docs/verification/evaluations/README.md", "docs/verification/equipe-rouge.md"]
+resultat = "Rubrique « Taux d'erreur » des 25 fiches écrite par le banc depuis le dernier rapport publié (évaluation après le correctif ERR-0015), accord vérifié par tests/test_taux_publies.py ; texte rédigé des rubriques à relire par TheDarkMac pendant la revue de la PR de T101. Limites connues de 18 fiches complétées par les 20 contournements de l'équipe rouge (T102), chacun cité dans les fiches de ses modules, citations et contournements vérifiés par tests/test_equipe_rouge.py."
 note = "Banc d'évaluation livré (T17) ; fiches des quatre modules de métadonnées et gabarit (T20, docs/techniques/), concordance avec les manifestes testée ; chaque fiche arrive avec sa technique ; taux mesurés sur le corpus de référence 1.0.0 (T101, ADR-0279)."
 
 [[exigence]]
@@ -560,12 +560,12 @@ methodes = ["test"]
 [[exigence]]
 id = "NF-19"
 etat = "realisee"
-taches = ["T15", "T95"]
+taches = ["T15", "T95", "T102"]
 methodes = ["test", "inspection"]
 justification = "Reformulée : tout est public (ADR-0019) ; la publicité se constate, et sa lecture depuis l'outil se teste."
 preuve = ["src/voight_kampff/donnees/catalogue/catalogue.toml", "src/voight_kampff/donnees/fiches", "docs/catalogue/README.md"]
-resultat = "Catalogue, seuils et limites livrés en clair dans le paquet et dans le dépôt public (T15) ; fiches livrées dans le paquet, lisibles par vk --fiche, détail d'une règle par vk --regle, fiche citée par la couverture du rapport (T95)."
-note = "Reformulée (ADR-0019) ; publication des fiches et du détail des règles (ADR-0268 à ADR-0271)."
+resultat = "Catalogue, seuils et limites livrés en clair dans le paquet et dans le dépôt public (T15) ; fiches livrées dans le paquet, lisibles par vk --fiche, détail d'une règle par vk --regle, fiche citée par la couverture du rapport (T95). Contournements de l'équipe rouge publiés dans les fiches et dans docs/verification/equipe-rouge.md (T102)."
+note = "Reformulée (ADR-0019) ; publication des fiches et du détail des règles (ADR-0268 à ADR-0271) ; contournements publiés tels quels, corrigés à part (ADR-0284)."
 
 # Exigences de sécurité (modèle de menace, §8)
 
@@ -692,7 +692,7 @@ id = "ES-19"
 etat = "partielle"
 taches = ["T14", "T20", "T21", "T100", "T102"]
 methodes = ["test"]
-note = "Fuzzing des analyseurs livrés, dont les modules de métadonnées et leurs lecteurs : images (T20), PDF, conteneurs audio et vidéo (T21) ; catégorie « malformés » du corpus de référence à T100."
+note = "Fuzzing des analyseurs livrés, dont les modules de métadonnées et leurs lecteurs : images (T20), PDF, conteneurs audio et vidéo (T21) ; catégorie « malformés » du corpus de référence à T100 ; T102 : un fichier polyglotte (ER-025), l'équipe rouge n'ayant pas cherché d'arrêt brutal (ADR-0282)."
 
 [[exigence]]
 id = "ES-20"

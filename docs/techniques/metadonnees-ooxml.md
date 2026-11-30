@@ -122,6 +122,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Relation de propriétés externe, sans cible ou en double : non lue, non menée, sans que sa cible figure au rapport (ADR-0138) ; cible désignée mais absente de l'archive : référence manquante.
 - Un DOCX chiffré par Office n'est pas une archive ZIP (format composé de Microsoft) : il n'est pas identifié comme DOCX (ADR-0070).
 - Les éléments de compatibilité (`mc:AlternateContent`) ne sont pas interprétés : leurs enfants sont observés comme des propriétés d'un espace inconnu.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-006` : le nom du générateur dans Application, écrit avec une lettre cyrillique qui s'affiche comme la latine, n'est pas reconnu.
 
 ## Sécurité
 
@@ -143,3 +144,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-17 | 0.3.0 | Renvoi : macros, objets et relations externes du document signalés par `actifsbureau` (T52, complément bureautique, ADR-0228, ADR-0229) ; module inchangé |
 | 2026-11-17 | 0.3.1 | Encodage déclaré qu'expat ne lit pas : lecture partielle au lieu d'une erreur du module (ERR-0012, T52, complément bureautique) |
 | 2026-11-23 | 0.3.1 | Renvoi : temps d'édition, révisions, identifiants de session, modifications suivies et commentaires lus par `historique` (T81, ADR-0248, ADR-0249) |
+| 2026-11-30 | 0.3.1 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

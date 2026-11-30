@@ -62,3 +62,4 @@ Une entrée par tâche du [découpage](../00-plan/decoupage-taches.md), rédigé
 | [T100](T100-constitution-du-corpus.md) | Constitution du corpus de référence | `tache/T100-constitution-du-corpus` | [#49](https://github.com/TheDarkMac/AI-detector/pull/49) |
 | [T101](T101-rapport-d-evaluation.md) | Rapport d'évaluation : taux par technique et catégorie | `tache/T101-rapport-d-evaluation` | [#50](https://github.com/TheDarkMac/AI-detector/pull/50) |
 | [Correctif ERR-0015](ERR-0015-visualisations-trop-nombreuses.md) | Visualisations bornées à 16 pour tout le fichier | `correctif/ERR-0015-visualisations-trop-nombreuses` | [#51](https://github.com/TheDarkMac/AI-detector/pull/51) |
+| [T102](T102-equipe-rouge.md) | Équipe rouge : fichiers qui trompent les contrôles | `tache/T102-equipe-rouge` | [#52](https://github.com/TheDarkMac/AI-detector/pull/52) |

@@ -116,6 +116,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - L'IIM logé ailleurs n'est pas lu : étiquette `IPTC-NAA` d'un bloc EXIF (sa taille est observée par `exif`), texte « Raw profile type iptc » d'un PNG (relevé par `textepng`).
 - `Source` et `OriginalTransmissionReference` ne sont pas marqués : le premier nomme un organisme, que la liste nominative d'ADR-0119 ne couvre pas ; le second est une référence de travail (ADR-0160).
 - Un segment APP13 coupé en plusieurs morceaux n'est pas recollé : chaque segment est lu seul.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-001` : `exiftool -all=` efface le programme d'origine ; `ER-002` : « Mid-journey » n'est pas reconnu ; `ER-008` : la marque de Facebook (`FBMD`) effacée, plus d'indice de passage par la plateforme.
 
 ## Sécurité
 
@@ -131,3 +132,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | Direction transformation permise : indice de transfert du catalogue sur ses observations, `R-IPTC-003` (T24, ADR-0153 à ADR-0157) ; code du module inchangé |
 | 2026-11-14 | 0.4.0 | Lieux et textes libres marqués ; valeur FBMD marquée `numero_de_serie` ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
+| 2026-11-30 | 0.4.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |
