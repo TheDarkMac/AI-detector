@@ -30,6 +30,7 @@ Repris du [découpage](../00-plan/decoupage-taches.md) : « Recueil d'avis de v�
 9. Documents dans `docs/verification/recueil-d-avis/` : protocole (`README.md`), information et consentement, guide de l'animateur avec la grille des fichiers, questionnaire, gabarit de compte rendu, sommaire vide des comptes rendus (`avis/README.md`).
 10. `tests/test_recueil.py` : trousse construite par `main`, contenu, noms neutres, empreintes, notice (date limite, commande, aucun mot qui trahirait un fichier), dossier non vide refusé, roue introuvable, écarts signalés (contenus échangés, fichier vide refusé), code de sortie sur écart ; documents liés ; grille qui cite chaque fichier, sa source et ses règles ; profils du gabarit ; comptes rendus publiés sans adresse électronique ni numéro de téléphone, au profil d'ADR-0009, inscrits au sommaire.
 11. Documents tenus à jour : découpage v0.51, registre des arbitrages v1.17, `docs/verification/README.md` v1.7, analyse des traitements v1.2 (recueil hors périmètre de l'outil), historique d'ADR-0026, index des décisions, des errata et du journal.
+12. Suite complète sous coverage, en 24 minutes 55 : 3 750 tests verts, 4 ignorés (lanceur de l'environnement virtuel, cjpeg de mozjpeg absent) ; une ligne non couverte, `sys.exit(main())` de `banc/recueil.py`. Test ajouté qui lance `python -m banc.recueil` dans un sous-processus : `banc/recueil.py` couvert à 100 % ; tout le paquet et le banc à 100 %. Ruff, mypy et markdownlint sans erreur.
 
 ## Problèmes rencontrés
 
@@ -39,6 +40,7 @@ Repris du [découpage](../00-plan/decoupage-taches.md) : « Recueil d'avis de v�
 | Script d'essai : `No module named 'banc'` | Script lancé hors de la racine du dépôt sur le chemin d'import | `PYTHONPATH=.` pour l'essai ; `python -m banc.recueil` depuis la racine dans le protocole |
 | Ruff : imports à trier, ligne trop longue, assertion composée | `banc.c2pa_essai` est un import du dépôt, rangé avec `voight_kampff` ; docstring allongée par le nouveau chemin | `ruff check --fix`, docstring repliée, assertion scindée |
 | Liens écrits de mémoire vers ADR-0170 et ADR-0048 | Noms de fichiers supposés (« manifestes C2PA d'essai », publication) | Liens vérifiés sur le dossier des décisions et corrigés (ADR-0170 règles du module c2pa ; ADR-0041, ADR-0069 pour la publication) avant tout commit |
+| `sys.exit(main())` de `banc/recueil.py` non couvert | Commande jamais lancée par `python -m` dans les tests | Test en sous-processus, comme pour `banc.inscription` |
 | Phrase « relire le texte révélé » dans la grille | Le texte d'un document est masqué par défaut au rapport (catégorie « contenu du fichier ») | Récrite : afficher le texte masqué dans un traitement de texte |
 
 ## Écarts par rapport au découpage
