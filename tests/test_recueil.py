@@ -8,8 +8,11 @@ d'adresse électronique, de numéro de téléphone ou de profil hors de ceux d'A
 
 import datetime as dt
 import hashlib
+import os
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -88,6 +91,21 @@ def test_roue_introuvable(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
     assert main([str(tmp_path / "t"), "--roue", str(tmp_path / "absente.whl")]) == 2
     assert "roue introuvable" in capsys.readouterr().err
     assert not (tmp_path / "t").exists()
+
+
+def test_module_lance_par_python_m(tmp_path: Path) -> None:
+    (tmp_path / "autre").write_text("x", encoding="utf-8")
+    fini = subprocess.run(
+        [sys.executable, "-m", "banc.recueil", str(tmp_path)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        cwd=RACINE,
+        env=os.environ | {"PYTHONUTF8": "1"},
+        check=False,
+    )
+    assert fini.returncode == 2
+    assert fini.stderr.startswith("recueil : ")
 
 
 def test_ecarts_signales(trousse: Path, tmp_path: Path) -> None:
