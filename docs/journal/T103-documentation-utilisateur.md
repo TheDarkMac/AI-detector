@@ -29,6 +29,7 @@ Repris du [découpage](../00-plan/decoupage-taches.md) : « Documentation utilis
 8. `README.md` du dépôt récrit : ce que fait l'outil aujourd'hui (vingt-cinq techniques), renvois au guide et aux mentions, installation depuis le dépôt.
 9. Documents tenus à jour : registre des arbitrages v1.16 (responsabilité tranchée), index des décisions, découpage v0.50, matrice (NF-05, NF-11, NF-13, NF-14), glossaire du projet v1.23, modèle de menace v1.7, analyse des traitements v1.1, grille d'accessibilité v1.1, `docs/README.md`, historique des vingt-deux décisions qui renvoyaient à T103.
 10. Suite complète sous coverage, en 18 minutes 40 : 3 739 tests verts, 4 ignorés (lanceur de l'environnement virtuel, cjpeg de mozjpeg absent) ; couverture de tout le paquet et du banc à 100 % ; Ruff, mypy et markdownlint sans erreur ; matrice régénérée.
+11. PR [#53](https://github.com/TheDarkMac/AI-detector/pull/53) ouverte vers `detector` (commits `aeae016`, `856c098`, `92c2fb5`, `6bde3b0`).
 
 ## Problèmes rencontrés
 
