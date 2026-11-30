@@ -32,6 +32,8 @@ Repris du [découpage](../00-plan/decoupage-taches.md) : « Recueil d'avis de v�
 11. Documents tenus à jour : découpage v0.51, registre des arbitrages v1.17, `docs/verification/README.md` v1.7, analyse des traitements v1.2 (recueil hors périmètre de l'outil), historique d'ADR-0026, index des décisions, des errata et du journal.
 12. Suite complète sous coverage, en 24 minutes 55 : 3 750 tests verts, 4 ignorés (lanceur de l'environnement virtuel, cjpeg de mozjpeg absent) ; une ligne non couverte, `sys.exit(main())` de `banc/recueil.py`. Test ajouté qui lance `python -m banc.recueil` dans un sous-processus : `banc/recueil.py` couvert à 100 % ; tout le paquet et le banc à 100 %. Ruff, mypy et markdownlint sans erreur.
 
+13. PR [#54](https://github.com/TheDarkMac/AI-detector/pull/54) ouverte vers `detector` (commits `2b175fb`, `be00b98`, `cfda384`, `73f0fa2`, `58321f7`, `cced354`).
+
 ## Problèmes rencontrés
 
 | Problème | Cause | Résolution |
