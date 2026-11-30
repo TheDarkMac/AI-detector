@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 import pytest
-from c2pa_essai import autorite, ecrire_liste
 
+from banc.c2pa_essai import autorite, ecrire_liste
 from voight_kampff._orchestration import catalogue, confiance
 from voight_kampff.rapport.modele import VersionConfiance
 

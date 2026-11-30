@@ -1,4 +1,5 @@
-"""Manifestes C2PA d'essai, signés pendant les tests (T30, ADR-0170).
+"""Manifestes C2PA d'essai, signés pendant les tests (T30, ADR-0170) et pour la trousse du
+recueil d'avis (T105, ADR-0293).
 
 Une autorité de certification d'essai, créée par ``cryptography`` (dépendance de c2pa-python),
 signe un certificat de signataire ; c2pa-python écrit le manifeste dans une copie d'un
@@ -20,7 +21,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
-ECHANTILLONS = Path(__file__).parent / "donnees" / "metadonnees"
+ECHANTILLONS = Path(__file__).parent.parent / "tests" / "donnees" / "metadonnees"
 IPTC = "http://cv.iptc.org/newscodes/digitalsourcetype/"
 SIGNATAIRE = "Jeanne Martin"
 """Nom commun du certificat de signature : un nom de personne, masqué par défaut (ES-13)."""
