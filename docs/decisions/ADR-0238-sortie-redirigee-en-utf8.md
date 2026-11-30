@@ -80,3 +80,4 @@ Option A, avec `backslashreplace`.
 | Date | Modification |
 | --- | --- |
 | 2026-11-18 | Création, statut « Accepté » : options retenues par TheDarkMac en réponse aux questions |
+| 2026-11-30 | Renvoi : la page de code employée par PowerShell pour relire la sortie d'un programme externe n'est pas donnée par les pages de Microsoft lues le 2026-11-30 ; le guide le dit non vérifié et conseille `--rapport` (T103, ADR-0286) |

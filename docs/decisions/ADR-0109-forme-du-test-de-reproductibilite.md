@@ -52,3 +52,4 @@ Option C, choisie par TheDarkMac ; l'assistant recommandait l'option A, au motif
 | Date | Modification |
 | --- | --- |
 | 2026-10-28 | Création |
+| 2026-11-30 | Renvoi : commande `vk --comparer` et ses codes dans le guide de l'utilisateur et dans `vk --help` (T103, ADR-0286, ADR-0289) |

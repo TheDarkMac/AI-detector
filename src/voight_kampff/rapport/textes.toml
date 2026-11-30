@@ -11,6 +11,8 @@ avertissement = [
     "Ce rapport ne délivre aucun verdict : l'outil ne sait pas dire avec certitude si un fichier a été généré ou retouché par IA.",
     "Une preuve n'établit que ce que son énoncé dit, rien de plus. Un indice est compatible avec une hypothèse sans l'établir : il peut apparaître sur un fichier authentique.",
     "L'absence de constat ne prouve pas l'authenticité : elle ne vaut que pour les techniques appliquées et les marquages recherchés, listés à la rubrique Couverture.",
+    "Ne fondez pas une accusation sur ce seul rapport : une déclaration du fichier s'écrit par n'importe qui, et même un indice fort peut avoir été fabriqué. Vérifiez par d'autres moyens, à commencer par la source et le fichier original.",
+    "Mentions d'usage et d'avertissement complètes : vk --mentions.",
 ]
 
 masque = "[masqué : {categorie}]"
@@ -507,3 +509,47 @@ rupturesvideo = "réencodages et ruptures du flux d'une vidéo"
 stylometrie = "stylométrie"
 references = "existence des références citées"
 pointstracage = "points de traçage d'imprimante"
+
+# Aide de la ligne de commande en français (ADR-0289) : préfixe de l'utilisation, titres des
+# groupes, aide de -h et de --version, préfixe des erreurs, codes de sortie en fin d'aide. Les
+# lignes de l'épilogue sont écrites telles quelles, sans être recoupées : 79 caractères au plus.
+[aide]
+utilisation = "utilisation : "
+# Argparse ajoute le deux-points : l'espace finale le précède, comme en français.
+arguments = "arguments "
+options = "options "
+aide = "affiche cette aide et s'arrête"
+version = "affiche la version de l'outil et s'arrête"
+erreur = "{programme} : erreur : {message}"
+epilogue = [
+    "codes de sortie :",
+    "  0  analyse : chaque fichier analysé, même partiellement, et ses rapports",
+    "     écrits ; --comparer : résultats identiques ; --verifier-journal :",
+    "     journal cohérent",
+    "  1  analyse : au moins un fichier refusé, ou un rapport, un horodatage ou",
+    "     une entrée du journal non écrits ; --comparer : résultats différents ;",
+    "     --verifier-journal : journal rompu",
+    "  2  commande invalide ; catalogue ou liste de confiance invalides ; rapport",
+    "     ou jeton qui existe déjà ; --comparer : rapport illisible ou invalide ;",
+    "     --verifier-journal : fichier qui n'est pas un journal",
+    "",
+    "mentions d'usage et d'avertissement : vk --mentions",
+    "guide de l'utilisateur : docs/utilisateur/ du dépôt,",
+    "  https://github.com/TheDarkMac/AI-detector/tree/detector/docs/utilisateur",
+]
+
+# Mentions d'usage et d'avertissement (livrable 6, ADR-0287, ADR-0288) : affichées par
+# vk --mentions, reprises mot pour mot par docs/utilisateur/mentions.md (test).
+[mentions]
+enonce = [
+    "Mentions d'usage et d'avertissement de Voight-Kampff.",
+    "Ce que fait l'outil : il relève, dans le fichier même, des preuves et des indices de génération ou de retouche, et dit sur quoi chacun repose. Ce n'est pas un détecteur d'IA : il ne délivre aucun verdict, et ne dit jamais si un contenu a été produit par une IA ou par une personne.",
+    "Une preuve n'établit que ce que son énoncé dit : qu'un manifeste C2PA est signé par un signataire reconnu et n'a pas changé depuis, par exemple, non que ce qu'il déclare est vrai. Un indice est compatible avec une hypothèse sans l'établir ; son niveau (faible, modéré, fort) est fixé d'après la part des fichiers authentiques du corpus d'évaluation qui le portaient.",
+    "L'absence de constat ne prouve rien : l'outil lit surtout ce que le fichier déclare (métadonnées, manifestes, filigranes publics). Un contenu généré sans marquage, ou dont les marques ont été retirées, ne laisse aucun constat ; la plupart des fichiers générés du corpus d'évaluation n'en portaient aucun (taux de chaque technique : vk --fiche MODULE).",
+    "Ce qui se fabrique : une déclaration se réécrit librement. N'importe qui peut écrire dans une photo authentique le nom d'un générateur, y poser le filigrane public dwtDct, ou un manifeste C2PA signé d'un certificat de sa fabrication : elle reçoit alors des indices forts vers l'origine IA. À l'inverse, une image générée peut être enregistrée avec les tables de quantification d'un appareil photo et recevoir un indice fort d'authenticité. Un constat dit ce que le fichier contient, jamais qui l'y a mis.",
+    "Usage : ne fondez pas sur ce seul rapport une accusation (fraude, triche, désinformation), ni une décision qui engage une personne. Confrontez-le à d'autres vérifications : la source et le fichier original, les circonstances, une recherche d'antériorité, que l'outil ne fait pas. Un fichier passé par une messagerie, un réseau social ou une capture d'écran a perdu une partie de ce que l'outil lit : obtenez l'original si vous le pouvez.",
+    "Données personnelles : les fichiers et les rapports peuvent contenir des données sur des personnes (auteurs, positions, numéros de série). L'outil les traite sur votre poste et n'en garde rien de lui-même (vk --conservation) ; l'usage des rapports, leur durée de conservation et l'information des personnes concernées vous reviennent, au regard du RGPD.",
+    "Sécurité : un fichier à analyser peut être piégé. Chaque fichier est lu par un processus restreint ; sous Windows, la restriction est réduite (réseau et lecture des autres fichiers non bloqués, rubrique Isolation du rapport) : analysez un fichier qui peut viser votre poste dans un conteneur ou une machine virtuelle.",
+    "Responsabilité : l'outil est fourni « tel quel », sans garantie d'aucune sorte, selon la licence Apache-2.0 (sections 7 et 8) : ses auteurs et contributeurs ne répondent pas des décisions prises à partir de ses rapports, sauf ce que la loi applicable impose. La décision, et l'usage que vous faites d'un rapport, vous reviennent. Cette mention résume la licence et n'est pas un avis juridique : seul le texte de la licence fait foi.",
+    "Guide de l'utilisateur, pour lire un rapport et savoir ce que l'outil ne peut pas affirmer : docs/utilisateur/ du dépôt, https://github.com/TheDarkMac/AI-detector/tree/detector/docs/utilisateur",
+]

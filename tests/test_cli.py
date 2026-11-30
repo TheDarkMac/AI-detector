@@ -47,7 +47,7 @@ def test_version_affichee(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_sans_argument_affiche_l_aide(capsys: pytest.CaptureFixture[str]) -> None:
     assert main([]) == 0
-    assert "usage: voight-kampff" in capsys.readouterr().out
+    assert "utilisation : voight-kampff" in capsys.readouterr().out
 
 
 def test_liste_des_modules(capsys: pytest.CaptureFixture[str]) -> None:

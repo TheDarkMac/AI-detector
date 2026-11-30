@@ -448,7 +448,7 @@ methodes = ["test", "inspection"]
 justification = "Un affichage destiné à l'utilisateur se vérifie à la relecture de l'interface ; sa présence à chaque commande, sa forme selon ce qui a été écrit et l'absence de chemin au rapport se testent."
 preuve = ["src/voight_kampff/rapport/textes.toml", "docs/journal/T92-affichage-de-la-conservation.md"]
 resultat = "T92 (2026-11-25) : bloc de conservation à la fin de chaque analyse et comparaison, énoncé complet par vk --conservation, rubrique « Conservation des données » au rapport HTML (ADR-0264 à ADR-0266) ; énoncé relu contre le code et les tests (journal de T92, étape 6)."
-note = "Textes à valider par TheDarkMac pendant la revue de la PR de T92 ; documentation utilisateur à T103."
+note = "Textes à valider par TheDarkMac pendant la revue de la PR de T92 ; énoncé repris mot pour mot par le guide de l'utilisateur (docs/utilisateur/donnees-et-traces.md, T103, test)."
 
 [[exigence]]
 id = "NF-06"
@@ -487,13 +487,13 @@ methodes = ["test"]
 
 [[exigence]]
 id = "NF-11"
-etat = "partielle"
+etat = "realisee"
 taches = ["T16", "T90", "T103"]
 methodes = ["test", "inspection"]
 justification = "La compréhension d'un texte se juge à la relecture ; la présence du glossaire au rapport, le sommaire, le nom de chaque technique et l'accord des nombres se testent."
-preuve = ["src/voight_kampff/rapport/textes.toml", "docs/journal/T90-interface.md"]
-resultat = "Textes du rapport validés par TheDarkMac pendant la revue de la PR #16 (2026-10-28). T90 : techniques nommées en langage courant (ADR-0257), résumé du terminal par partie et par état et textes accordés au nombre (ADR-0258), sommaire du rapport (ADR-0259)."
-note = "Documentation utilisateur à T103 ; phrases des règles du catalogue encore en « (s) » (ADR-0258)."
+preuve = ["src/voight_kampff/rapport/textes.toml", "docs/journal/T90-interface.md", "docs/utilisateur/README.md", "docs/journal/T103-documentation-utilisateur.md"]
+resultat = "Textes du rapport validés par TheDarkMac pendant la revue de la PR #16 (2026-10-28). T90 : techniques nommées en langage courant (ADR-0257), résumé du terminal par partie et par état et textes accordés au nombre (ADR-0258), sommaire du rapport (ADR-0259). T103 (2026-11-30) : guide de l'utilisateur (lire un rapport, ce que l'outil ne peut pas affirmer) et glossaire utilisateur, tenus d'accord avec l'outil par un test (ADR-0286) ; aide de vk en français (ADR-0289)."
+note = "Phrases des règles du catalogue encore en « (s) » (ADR-0258) ; messages d'erreur de syntaxe d'argparse en anglais (ADR-0289)."
 
 [[exigence]]
 id = "NF-12"
@@ -507,23 +507,23 @@ note = "Interface web locale après la V1, avec sa propre grille."
 
 [[exigence]]
 id = "NF-13"
-etat = "partielle"
+etat = "realisee"
 taches = ["T92", "T103"]
 methodes = ["analyse"]
 justification = "La conformité au RGPD s'établit par une analyse des traitements, pas par un test."
-preuve = ["docs/verification/donnees-personnelles.md"]
-resultat = "Analyse des traitements (T92, 2026-11-25, ADR-0267) : données, lieu, durée et destinataires de chaque traitement, confrontés aux articles 5, 25, 32, au chapitre V et aux droits des personnes ; pas un avis juridique."
-note = "Reformulée : Union européenne, RGPD (ADR-0020). Mentions destinées à l'utilisateur à T103."
+preuve = ["docs/verification/donnees-personnelles.md", "docs/utilisateur/donnees-et-traces.md", "docs/utilisateur/mentions.md"]
+resultat = "Analyse des traitements (T92, 2026-11-25, ADR-0267) : données, lieu, durée et destinataires de chaque traitement, confrontés aux articles 5, 25, 32, au chapitre V et aux droits des personnes ; pas un avis juridique. T103 (2026-11-30) : mentions et guide disent à l'utilisateur ce qui lui revient (base légale, information des personnes, durée de conservation, autorité d'horodatage, traces hors de l'outil) (ADR-0286, ADR-0287)."
+note = "Reformulée : Union européenne, RGPD (ADR-0020)."
 
 [[exigence]]
 id = "NF-14"
-etat = "partielle"
+etat = "realisee"
 taches = ["T16", "T103"]
 methodes = ["test", "inspection"]
 justification = "Une documentation et une communication se relisent ; les textes de l'outil sont aussi testés contre les tournures de certitude."
-preuve = ["src/voight_kampff/rapport/textes.toml"]
-resultat = "Textes du rapport validés par TheDarkMac pendant la revue de la PR #16 (2026-10-28)."
-note = "Mentions et documentation définitives à T103."
+preuve = ["src/voight_kampff/rapport/textes.toml", "docs/utilisateur/mentions.md", "docs/utilisateur/ce-que-l-outil-ne-peut-pas-affirmer.md"]
+resultat = "Textes du rapport validés par TheDarkMac pendant la revue de la PR #16 (2026-10-28). T103 (2026-11-30) : mentions d'usage et d'avertissement (vk --mentions, avertissement du rapport), guide de l'utilisateur et README.md du dépôt testés contre les tournures de certitude (ADR-0286, ADR-0287)."
+note = "Mentions et avertissement complétés par T103, à relire par TheDarkMac pendant la revue de sa PR. La communication hors du dépôt (annonce, page PyPI d'une version future) reste à relire au moment de sa publication."
 
 [[exigence]]
 id = "NF-15"

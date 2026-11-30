@@ -1,6 +1,6 @@
 # Accessibilité de l'interface de la V1 : grille WCAG 2.2 AA
 
-> Statut : **v1.0**, proposée dans la PR de T90. Document vivant : toute tâche qui change la structure ou la feuille de style du rapport HTML repasse les critères qu'elle touche et l'inscrit à l'historique (§6).
+> Statut : **v1.1** ; v1.0 mergée avec T90, v1.1 proposée dans la PR de T103. Document vivant : toute tâche qui change la structure ou la feuille de style du rapport HTML repasse les critères qu'elle touche et l'inscrit à l'historique (§6).
 
 Le rapport HTML vise WCAG 2.2 niveau AA ([ADR-0025](../decisions/ADR-0025-formats-export-et-accessibilite.md)). Cette grille donne, pour chaque critère des niveaux A et AA, son résultat et la façon dont il a été vérifié ([ADR-0256](../decisions/ADR-0256-verification-de-wcag-2-2-aa.md)) : outil (axe-core), calcul, inspection du code et du document, essai au clavier ou à une taille d'écran donnée. La ligne de commande est traitée à part (§4).
 
@@ -179,10 +179,11 @@ WCAG s'applique au contenu web ; la ligne de commande est vérifiée par analogi
 - Aucun délai : `--texte` attend la fin de l'entrée et le dit (« Collez le texte à analyser, puis Ctrl-D… »).
 - Les refus et les erreurs s'écrivent sur la sortie d'erreur, au rang du fichier, avec leur raison.
 
-Limites relevées, laissées à la documentation utilisateur (T103) : les codes de sortie ne sont décrits que dans le module `cli`, pas dans `vk --help` ; les messages qu'écrit `argparse` lui-même (« usage: », « options: », erreurs de syntaxe d'une commande) restent en anglais, Python ne livrant pas leur traduction française.
+Limites relevées, laissées à la documentation utilisateur (T103) : les codes de sortie ne sont décrits que dans le module `cli`, pas dans `vk --help` ; les messages qu'écrit `argparse` lui-même (« usage: », « options: », erreurs de syntaxe d'une commande) restent en anglais, Python ne livrant pas leur traduction française. T103 a levé la première et réduit la seconde ([ADR-0289](../decisions/ADR-0289-aide-de-la-ligne-de-commande-en-francais.md)) : l'aide est en français, codes de sortie compris, et une erreur est préfixée « voight-kampff : erreur : » ; seul le message d'une erreur de syntaxe écrit par `argparse` reste en anglais, et le guide de l'utilisateur explique les plus courants.
 
 ## 6. Historique
 
 | Date | Version | Modification | Origine |
 | --- | --- | --- | --- |
 | 2026-11-25 | 1.0 | Création : grille de WCAG 2.2 AA, cinq rapports, axe-core 4.14.0 ; quatre défauts corrigés | T90 |
+| 2026-11-30 | 1.1 | Limites de l'aide de `vk` levées en partie (ADR-0289) ; la structure et la feuille de style du rapport HTML ne changent pas, seuls deux paragraphes de l'avertissement s'ajoutent | T103 |

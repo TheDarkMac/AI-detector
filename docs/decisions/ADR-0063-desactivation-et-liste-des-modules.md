@@ -52,3 +52,4 @@ Option A.
 | --- | --- |
 | 2026-10-26 | Création |
 | 2026-10-27 | Réalisé en T13 : option `--desactiver MODULE` de la commande d'analyse (ADR-0073) |
+| 2026-11-30 | Renvoi : documentation utilisateur rédigée en T103, `docs/utilisateur/` (ADR-0286) |

@@ -59,3 +59,4 @@ Option A.
 | Date | Modification |
 | --- | --- |
 | 2026-11-25 | Création |
+| 2026-11-30 | Renvoi : obtention du certificat de l'autorité et vérification d'un jeton décrites dans `docs/utilisateur/donnees-et-traces.md`, §5 (T103, ADR-0286) |

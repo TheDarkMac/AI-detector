@@ -37,6 +37,11 @@ Conservation des données (NF-05) : à la fin d'une analyse ou d'une comparaison
 est gardé chaque fichier lu ou écrit, et jusqu'à quand ; ``--conservation``, seule, affiche
 l'énoncé complet, ce qui échappe à l'outil compris (ADR-0264, ADR-0266).
 
+Mentions d'usage et d'avertissement (livrable 6) : ``--mentions``, seule, les affiche ; le
+rapport les résume dans son avertissement (ADR-0287, ADR-0288). L'aide est en français, codes
+de sortie compris ; les messages d'erreur de syntaxe écrits par argparse restent en anglais
+(ADR-0289). Guide de l'utilisateur : ``docs/utilisateur/`` (ADR-0286).
+
 Hors d'un terminal, la sortie et l'erreur s'écrivent en UTF-8, quel que soit l'encodage local
 (ADR-0238).
 """
@@ -46,10 +51,10 @@ import hashlib
 import io
 import os
 import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 from voight_kampff import __version__, _publication
 from voight_kampff._conservation import horodatage, journal
@@ -81,8 +86,9 @@ from voight_kampff.rapport.modele import (
     VersionCatalogue,
 )
 
+# Écrite telle quelle par le formateur, comme l'épilogue : coupée à la main.
 _DESCRIPTION = (
-    "Analyse la provenance et l'intégrité d'un fichier : preuves et indices de "
+    "Analyse la provenance et l'intégrité d'un fichier : preuves et indices de\n"
     "génération ou de retouche, sans verdict certain."
 )
 
@@ -98,25 +104,61 @@ _RAISONS = (
 _CREATION = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
 
 
+class _Formateur(argparse.RawDescriptionHelpFormatter):
+    """Aide en français (ADR-0289) : la description et l'épilogue, codes de sortie compris,
+    sont écrits tels quels ; l'utilisation est préfixée de « utilisation : »."""
+
+    def add_usage(
+        self,
+        usage: str | None,
+        actions: Iterable[argparse.Action],
+        groups: Iterable[argparse._MutuallyExclusiveGroup],
+        prefix: str | None = None,
+    ) -> None:
+        super().add_usage(
+            usage, actions, groups, texte("aide.utilisation") if prefix is None else prefix
+        )
+
+
+class _Analyseur(argparse.ArgumentParser):
+    """Analyseur dont les erreurs sont préfixées en français ; le message d'une erreur de
+    syntaxe, écrit par argparse, reste en anglais (ADR-0289)."""
+
+    def error(self, message: str) -> NoReturn:
+        self.print_usage(sys.stderr)
+        self.exit(2, texte("aide.erreur", programme=self.prog, message=message) + "\n")
+
+
 def construire_analyseur() -> argparse.ArgumentParser:
     """Construit l'analyseur d'arguments de la ligne de commande."""
-    analyseur = argparse.ArgumentParser(prog="voight-kampff", description=_DESCRIPTION)
-    analyseur.add_argument(
+    analyseur = _Analyseur(
+        prog="voight-kampff",
+        description=_DESCRIPTION,
+        epilog="\n".join(textes()["aide"]["epilogue"]),
+        formatter_class=_Formateur,
+        add_help=False,
+    )
+    # Groupes titrés en français ; ceux d'argparse, vides, ne s'affichent pas (ADR-0289).
+    arguments = analyseur.add_argument_group(texte("aide.arguments"))
+    options = analyseur.add_argument_group(texte("aide.options"))
+    options.add_argument("-h", "--help", action="help", help=texte("aide.aide"))
+    options.add_argument(
         "--version",
         action="version",
         version=f"%(prog)s {__version__}",
+        help=texte("aide.version"),
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--modules",
         action="store_true",
         help="liste les modules d'analyse livrés, avec leur version",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--regles",
         action="store_true",
         help="affiche la version, la date, l'empreinte et les règles du catalogue employé",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--regle",
         action="append",
         default=[],
@@ -125,30 +167,30 @@ def construire_analyseur() -> argparse.ArgumentParser:
         "conditions et seuils, limites connues, évaluation, calibrage ; s'emploie seule ou "
         "avec --catalogue (option répétable)",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--fiche",
         metavar="MODULE",
         help="affiche la fiche technique d'un module livré, celle de cette version : "
         "principe, taux d'erreur, limites connues ; s'emploie seule",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--catalogue",
         metavar="DOSSIER",
         help="remplace le catalogue livré par celui de ce dossier ; le rapport le signale",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--confiance",
         metavar="DOSSIER",
         help="remplace la liste de confiance C2PA livrée par celle de ce dossier ; le rapport "
         "le signale",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--rapport",
         metavar="DOSSIER",
         help="écrit le rapport de chaque fichier dans ce dossier, en HTML et en JSON, nommés "
         "par le rang du fichier dans la commande (1.html, 1.json…) ; n'écrase rien",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--reveler",
         action="append",
         default=[],
@@ -158,56 +200,62 @@ def construire_analyseur() -> argparse.ArgumentParser:
         + ", ".join(categorie.value for categorie in CategorieIdentifiante)
         + " ; le rapport l'annonce en tête (option répétable)",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--desactiver",
         action="append",
         default=[],
         metavar="MODULE",
         help="n'exécute pas ce module ; le rapport le signale (option répétable)",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--texte",
         action="store_true",
         help="analyse le texte lu sur l'entrée standard (collé, puis Ctrl-D, ou Ctrl-Z et "
         "Entrée sous Windows ; ou reçu d'un tube) au lieu d'un fichier ; s'emploie sans fichier",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--comparer",
         nargs=2,
         metavar=("RAPPORT_A", "RAPPORT_B"),
         help="compare deux rapports JSON du même fichier, à la date et au nom près, et dit si "
         "la garantie de reproductibilité s'applique ; s'emploie seule, ou avec --journal",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--journal",
         metavar="FICHIER",
         help="tient un journal de conservation dans ce fichier, créé au besoin : l'empreinte de "
         "chaque fichier analysé et de chaque rapport écrit ou comparé, sans nom de fichier ; à "
         "qui détient l'original, elle suffit à confirmer que vous l'avez eu",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--qui",
         metavar="NOM",
         help="nom inscrit à chaque entrée du journal, déclaré, non vérifié ; avec --journal",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--verifier-journal",
         metavar="FICHIER",
         help="vérifie la chaîne d'un journal de conservation ; s'emploie seule",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--horodater",
         metavar="URL",
         help="fait horodater chaque fichier de rapport écrit par cette autorité RFC 3161, que "
         "vous choisissez ; elle ne reçoit que l'empreinte du fichier ; avec --rapport",
     )
-    analyseur.add_argument(
+    options.add_argument(
         "--conservation",
         action="store_true",
         help="dit où et combien de temps l'outil garde les fichiers analysés, les rapports, les "
         "jetons d'horodatage et le journal, et ce qui lui échappe ; s'emploie seule",
     )
-    analyseur.add_argument(
+    options.add_argument(
+        "--mentions",
+        action="store_true",
+        help="affiche les mentions d'usage et d'avertissement, dont ce que l'outil ne peut pas "
+        "affirmer et la responsabilité de qui l'emploie ; s'emploie seule",
+    )
+    arguments.add_argument(
         "fichiers",
         nargs="*",
         metavar="FICHIER",
@@ -748,6 +796,12 @@ def _afficher_enonce() -> None:
         print(paragraphe)
 
 
+def _afficher_mentions() -> None:
+    """Mentions d'usage et d'avertissement (livrable 6, ADR-0287, ADR-0288)."""
+    for paragraphe in textes()["mentions"]["enonce"]:
+        print(paragraphe)
+
+
 def _ouvrir_journal(
     analyseur: argparse.ArgumentParser, arguments: argparse.Namespace
 ) -> journal.Journal | None:
@@ -786,6 +840,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if any(options.values()):
             analyseur.error("--conservation s'emploie seule")
         _afficher_enonce()
+        return 0
+    if arguments.mentions:
+        options = {k: v for k, v in vars(arguments).items() if k != "mentions"}
+        if any(options.values()):
+            analyseur.error("--mentions s'emploie seule")
+        _afficher_mentions()
         return 0
     if arguments.fiche is not None:
         options = {k: v for k, v in vars(arguments).items() if k != "fiche"}
