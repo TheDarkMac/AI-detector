@@ -1,6 +1,6 @@
 # Données personnelles : analyse des traitements au regard du RGPD
 
-> Statut : **v1.1** ; v1.0 mergée avec T92, v1.1 proposée dans la PR de T103. Document vivant : toute tâche qui ajoute un traitement (une écriture, une donnée gardée, une requête sortante) met à jour le §4 dans sa PR et l'inscrit à l'historique (§7).
+> Statut : **v1.2** ; v1.0 mergée avec T92, v1.1 avec T103, v1.2 proposée dans la PR de T105. Document vivant : toute tâche qui ajoute un traitement (une écriture, une donnée gardée, une requête sortante) met à jour le §4 dans sa PR et l'inscrit à l'historique (§7).
 
 NF-13, reformulée par [ADR-0020](../decisions/ADR-0020-langue-et-cadre-legal.md) : l'outil respecte la réglementation de l'Union européenne sur les données personnelles, le règlement (UE) 2016/679 (RGPD). Elle se vérifie par analyse ([ADR-0024](../decisions/ADR-0024-methode-de-verification.md)) : ce document recense ce que l'outil fait des données personnelles et le confronte aux principes du règlement ([ADR-0267](../decisions/ADR-0267-analyse-des-traitements-rgpd.md)). Les mentions destinées à l'utilisateur sont à T103.
 
@@ -12,7 +12,7 @@ NF-13, reformulée par [ADR-0020](../decisions/ADR-0020-langue-et-cadre-legal.md
 | --- | --- |
 | Version examinée | Branche `detector` après T92 (2026-11-25) : ligne de commande `vk` et bibliothèque, 25 modules, catalogue 0.20.0, schémas 0.13.0 |
 | Mode de fonctionnement | Local, sans compte ni service, hors ligne par défaut ([ADR-0010](../decisions/ADR-0010-distribution-et-traitement-local.md)) |
-| Hors périmètre | Interface web locale (après la V1) ; requêtes de vérification des certificats C2PA RS-01 et RS-02 (complément de T30, non livré) ; corpus d'évaluation du banc (T100) |
+| Hors périmètre | Interface web locale (après la V1) ; requêtes de vérification des certificats C2PA RS-01 et RS-02 (complément de T30, non livré) ; corpus d'évaluation du banc (T100) ; recueil d'avis de vérificateurs (T105), traitement du projet et non de l'outil, décrit par son [protocole](recueil-d-avis/README.md#5-données-sur-les-participants) (ADR-0292) |
 
 ## 2. Rôles
 
@@ -75,3 +75,4 @@ Sans `--rapport`, `--journal` ni `--horodater`, une analyse n'écrit rien et n'e
 | --- | --- | --- | --- |
 | 2026-11-25 | 1.0 | Création | T92 |
 | 2026-11-30 | 1.1 | §6 : mentions destinées à l'utilisateur rédigées | T103 |
+| 2026-11-30 | 1.2 | §1 : recueil d'avis de T105 ajouté aux éléments hors périmètre | T105 |

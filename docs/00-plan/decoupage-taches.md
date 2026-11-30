@@ -1,6 +1,6 @@
 # Découpage du travail en tâches
 
-> Statut : **v0.50** ; v0.4 validée par TheDarkMac le 2026-10-26 (lancement de T00), v0.5 mergée avec T01, v0.6 avec T02, v0.7 avec T03, v0.8 avec T04, v0.9 avec T10, v0.10 avec T11, v0.11 avec T12, v0.12 avec T13, v0.13 avec T14, v0.14 avec T15, v0.15 avec T16, v0.16 avec T17, v0.17 avec T18, v0.18 avec T20, v0.19 avec T21, v0.20 avec le complément audio et vidéo de T21, v0.21 avec le complément bureautique de T21, v0.22 avec T22, v0.23 avec T23, v0.24 avec T24, v0.25 avec T25, v0.26 avec T30, v0.27 avec T31, v0.28 avec T40, v0.29 avec T41, v0.30 avec T42, v0.31 avec le complément de T40, v0.32 avec T32, v0.33 avec T50, v0.34 avec T51, v0.35 avec T52, v0.36 avec T53, v0.37 avec le complément bureautique de T52, v0.38 avec T80, v0.39 avec le complément de T80, v0.40 avec le complément texte de T53, v0.41 avec T81, v0.42 avec le complément de T81, v0.43 avec T90, v0.44 avec T91, v0.45 avec T92, v0.46 avec T95, v0.47 avec T100, v0.48 avec T101, v0.49 avec T102, v0.50 proposée dans la PR de T103. Document vivant : toute modification est inscrite au §6.
+> Statut : **v0.50** ; v0.4 validée par TheDarkMac le 2026-10-26 (lancement de T00), v0.5 mergée avec T01, v0.6 avec T02, v0.7 avec T03, v0.8 avec T04, v0.9 avec T10, v0.10 avec T11, v0.11 avec T12, v0.12 avec T13, v0.13 avec T14, v0.14 avec T15, v0.15 avec T16, v0.16 avec T17, v0.17 avec T18, v0.18 avec T20, v0.19 avec T21, v0.20 avec le complément audio et vidéo de T21, v0.21 avec le complément bureautique de T21, v0.22 avec T22, v0.23 avec T23, v0.24 avec T24, v0.25 avec T25, v0.26 avec T30, v0.27 avec T31, v0.28 avec T40, v0.29 avec T41, v0.30 avec T42, v0.31 avec le complément de T40, v0.32 avec T32, v0.33 avec T50, v0.34 avec T51, v0.35 avec T52, v0.36 avec T53, v0.37 avec le complément bureautique de T52, v0.38 avec T80, v0.39 avec le complément de T80, v0.40 avec le complément texte de T53, v0.41 avec T81, v0.42 avec le complément de T81, v0.43 avec T90, v0.44 avec T91, v0.45 avec T92, v0.46 avec T95, v0.47 avec T100, v0.48 avec T101, v0.49 avec T102, v0.50 avec T103, v0.51 proposée dans la PR de T105. Document vivant : toute modification est inscrite au §6.
 > Source : [`cahier-des-charges-v0.1.md`](../00-cahier-des-charges/cahier-des-charges-v0.1.md) (v0.1, 24 oct. 2026).
 > Date de rédaction : 2026-10-26.
 
@@ -149,13 +149,13 @@ Le périmètre de la V1 et l'ordre des tâches sont fixés par [ADR-0012](../dec
 | T102 | Équipe rouge : fichiers qui trompent les contrôles → limites connues ; dans les deux sens, évasion et fausse accusation, chaque règle orientée visée (ADR-0282) ; petits fichiers au dépôt, avec leur témoin, vérifiés par un test (ADR-0283) ; contournements publiés dans les fiches et une page, catalogue inchangé, corrections à part (ADR-0284) ; retouches soignées par des scripts qui connaissent les règles (ADR-0285) | §8 |
 | T103 | Documentation utilisateur et mentions d'avertissement : guide en pages Markdown dans `docs/utilisateur/`, tenu d'accord avec l'outil par un test (ADR-0286) ; mentions résumées dans l'avertissement du rapport, entières par `vk --mentions` (ADR-0287) ; responsabilité par la licence, sans clause propre au projet (ADR-0288) ; aide de `vk` en français, codes de sortie compris (ADR-0289) | Livrables 3, 6 |
 | T104 | Étude d'usage (biais d'automatisation) — protocole ; hors V1 (ADR-0026) | §8 |
-| T105 | Recueil d'avis de vérificateurs sur un prototype, après T30 (ADR-0026) | §10 (validation du besoin) |
+| T105 | Recueil d'avis de vérificateurs sur un prototype, après T30 (ADR-0026) ; en deux temps : protocole, documents et trousse, puis avis et décisions au complément de T105 (ADR-0290) ; séance guidée et questionnaire (ADR-0291) ; comptes rendus anonymisés, consentement hors du dépôt (ADR-0292) ; roue construite localement et trousse vérifiée, `python -m banc.recueil` (ADR-0293) | §10 (validation du besoin) |
 
 > Les fiches techniques (livrable 4) ne sont **pas** une tâche à part : chacune est livrée avec sa technique.
 
 ## 4. Périmètre de la V1
 
-Fixé par [ADR-0012](../decisions/ADR-0012-perimetre-v1.md), provisoire jusqu'au recueil d'avis (T105, ADR-0026).
+Fixé par [ADR-0012](../decisions/ADR-0012-perimetre-v1.md), provisoire jusqu'au recueil d'avis (T105, ADR-0026), c'est-à-dire jusqu'au merge du complément de T105 (ADR-0290). T105, placée après T30, a été sautée et n'a été menée qu'après T103 ([ERR-0018](../errata/ERR-0018-t105-sautee.md)).
 
 | Statut | Tâches |
 | --- | --- |
@@ -231,3 +231,4 @@ Elles sont développées dans l'[analyse critique](../01-analyse/analyse-critiqu
 | 2026-11-26 | 0.48 | T101 renvoyée à ses décisions (ADR-0277 à ADR-0280) (§3) | T101 |
 | 2026-11-30 | 0.49 | T102 renvoyée à ses décisions (ADR-0282 à ADR-0285) (§3) | T102 |
 | 2026-11-30 | 0.50 | T103 renvoyée à ses décisions (ADR-0286 à ADR-0289) (§3) | T103 |
+| 2026-11-30 | 0.51 | T105 renvoyée à ses décisions (ADR-0290 à ADR-0293) (§3) ; §4 : fin du caractère provisoire du périmètre, écart d'ordre de T105 (ERR-0018) | T105 |

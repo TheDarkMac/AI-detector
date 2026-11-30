@@ -1,6 +1,6 @@
 # Vérification : banc d'évaluation et matrice
 
-> Statut : **v1.6** ; v1.0 mergée avec T17, v1.1 avec T18, v1.2 avec T90, v1.3 avec T92, v1.4 avec T100, v1.5 avec T101, v1.6 proposée dans la PR de T102. Document vivant : toute modification est inscrite à l'historique (§6).
+> Statut : **v1.6** ; v1.0 mergée avec T17, v1.1 avec T18, v1.2 avec T90, v1.3 avec T92, v1.4 avec T100, v1.5 avec T101, v1.6 avec T102, v1.7 proposée dans la PR de T105. Document vivant : toute modification est inscrite à l'historique (§6).
 
 Ce dossier tient la [matrice de vérification](matrice.md) : chaque exigence du cahier, de sécurité et chaque principe directeur, avec son état, ses méthodes de vérification et leur résultat ([ADR-0024](../decisions/ADR-0024-methode-de-verification.md)). Les taux d'erreur des techniques sont mesurés par le banc d'évaluation, paquet `banc/` du dépôt ([ADR-0099](../decisions/ADR-0099-banc-outil-du-depot.md)).
 
@@ -19,6 +19,7 @@ Ce dossier tient la [matrice de vérification](matrice.md) : chaque exigence du 
 | Rapports d'évaluation publiés (livrables 4 et 5, ADR-0280) | [`evaluations/`](evaluations/README.md) |
 | Inscription des taux au catalogue (ADR-0278) et dans les fiches (ADR-0279) | `banc/inscription.py`, `banc/fiches.py` |
 | Équipe rouge : attaques, résultats, limites montrées (§8 du cahier, ADR-0282 à ADR-0285) | [`equipe-rouge.md`](equipe-rouge.md) ; fichiers dans `tests/donnees/equiperouge/` |
+| Recueil d'avis de vérificateurs sur le prototype : protocole, documents, comptes rendus (§10 du cahier, ADR-0290 à ADR-0293) | [`recueil-d-avis/`](recueil-d-avis/README.md) ; trousse de séance par `python -m banc.recueil` |
 
 ## 1. Tenir la matrice à jour
 
@@ -115,3 +116,4 @@ Code 0 : aucun écart de résultat ; 1 : résultats différents ; 2 : rapport il
 | 2026-11-25 | 1.4 | Corpus de référence et sa description ajoutés au tableau des éléments ; statut mis à jour (il annonçait la v1.2) | T100 |
 | 2026-11-26 | 1.5 | Banc en parallèle avec reprise (§3) ; inscription des taux au catalogue et dans les fiches, rapports publiés (§4) ; tableau des éléments | T101 |
 | 2026-11-30 | 1.6 | Page de l'équipe rouge ajoutée au tableau des éléments | T102 |
+| 2026-11-30 | 1.7 | Recueil d'avis ajouté au tableau des éléments | T105 |

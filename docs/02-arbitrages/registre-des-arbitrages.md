@@ -1,6 +1,6 @@
 # Registre des arbitrages
 
-> Statut : **v1.16** ; v1.0 mergée avec T02, v1.1 avec T03, v1.2 avec T04, v1.3 avec T10, v1.4 avec T11, v1.5 avec T13, v1.6 avec T14, v1.7 avec T15, v1.8 avec T16, v1.9 avec T17, v1.10 avec T18, v1.11 avec T80, v1.12 avec T81, v1.13 avec le complément de T81, v1.14 avec T91, v1.15 avec T100, v1.16 proposée dans la PR de T103. Document vivant : toute modification est inscrite à l'historique (§7).
+> Statut : **v1.16** ; v1.0 mergée avec T02, v1.1 avec T03, v1.2 avec T04, v1.3 avec T10, v1.4 avec T11, v1.5 avec T13, v1.6 avec T14, v1.7 avec T15, v1.8 avec T16, v1.9 avec T17, v1.10 avec T18, v1.11 avec T80, v1.12 avec T81, v1.13 avec le complément de T81, v1.14 avec T91, v1.15 avec T100, v1.16 avec T103, v1.17 proposée dans la PR de T105. Document vivant : toute modification est inscrite à l'historique (§7).
 > Sources : [cahier des charges v0.1](../00-cahier-des-charges/cahier-des-charges-v0.1.md), §10 ; [analyse critique](../01-analyse/analyse-critique-cdc-v0.1.md), §6 et §8.
 > Tâche : T02. Date de rédaction : 2026-10-26.
 
@@ -32,7 +32,7 @@ Statuts : **Tranché** (ADR cité), **Reporté** (tâche citée), **Non tranché
 | Périmètre de la V1 | Tranché (provisoire) | Socle, métadonnées, C2PA, structure PDF, JPEG, texte réduit | ADR-0012, ADR-0026 |
 | Place du module texte | Tranché | F-73 et F-71 seulement | ADR-0013 |
 | Lots et flux | Tranché | Lots simples en V1 ; flux hors périmètre | ADR-0015 |
-| Validation du besoin | Tranché | Recueil d'avis sur prototype après T30 | ADR-0026 |
+| Validation du besoin | Tranché ; recueil en cours | Recueil d'avis sur prototype après T30 ; protocole, documents et trousse livrés par T105, avis et décisions au complément de T105 | ADR-0026, ADR-0290 à ADR-0293 |
 | Analyse groupée d'une affaire | Tranché | Candidate V2 | ADR-0015 |
 
 ### Principe « sans IA »
@@ -246,3 +246,4 @@ Les six questions du §8 de l'analyse restent sans réponse au 2026-10-26. Les d
 | 2026-11-25 | 1.14 | Conservation réalisée (§2), A-49 tranché pour la trace (§3), portée de « consultation » dans NF-17 (§4) | T91 |
 | 2026-11-25 | 1.15 | Constitution du corpus tranchée (ADR-0272 à ADR-0276) ; statut mis à jour (la v1.14 y était encore proposée) | T100 |
 | 2026-11-30 | 1.16 | Responsabilité en cas de faux positif et mentions tranchées (ADR-0287, ADR-0288) | T103 |
+| 2026-11-30 | 1.17 | Validation du besoin : protocole et trousse du recueil d'avis (ADR-0290 à ADR-0293), recueil en cours | T105 |
