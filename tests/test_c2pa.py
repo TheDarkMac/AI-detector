@@ -1,7 +1,8 @@
 """Module c2pa : détection, vérification, états et déclarations d'un manifeste C2PA (T30).
 
-Les fichiers sont signés pendant les tests par une autorité d'essai (``c2pa_essai.py``) : avec la
-liste de confiance d'essai, le signataire est reconnu ; avec la liste livrée, il ne l'est pas.
+Les fichiers sont signés pendant les tests par une autorité d'essai (``banc/c2pa_essai.py``) :
+avec la liste de confiance d'essai, le signataire est reconnu ; avec la liste livrée, il ne l'est
+pas.
 Contrôles déterministes : vérifiés par ces tests de conformité, sans taux sur corpus (A-55).
 """
 
@@ -14,7 +15,8 @@ from typing import Any
 
 import c2pa as bibliotheque
 import pytest
-from c2pa_essai import (
+
+from banc.c2pa_essai import (
     FICHIERS,
     IPTC,
     NUMERO,
@@ -26,7 +28,6 @@ from c2pa_essai import (
     signer,
     signer_distant,
 )
-
 from voight_kampff import Analyse, analyser
 from voight_kampff._orchestration import catalogue as catalogues
 from voight_kampff._orchestration.manifestes import decouvrir

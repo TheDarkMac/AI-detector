@@ -304,3 +304,7 @@ Un ADR (*Architecture Decision Record*) consigne une décision, son contexte, **
 | [ADR-0287](ADR-0287-mentions-au-rapport-et-par-vk-mentions.md) | Mentions d'avertissement résumées au rapport, entières par `vk --mentions` | Accepté | 2026-11-30 |
 | [ADR-0288](ADR-0288-responsabilite-par-la-licence.md) | Responsabilité en cas de faux positif : un constat factuel tiré de la licence, aucune clause propre au projet | Accepté | 2026-11-30 |
 | [ADR-0289](ADR-0289-aide-de-la-ligne-de-commande-en-francais.md) | Aide de la ligne de commande en français, codes de sortie compris ; erreurs de syntaxe d'argparse en anglais | Accepté | 2026-11-30 |
+| [ADR-0290](ADR-0290-recueil-d-avis-en-deux-temps.md) | Recueil d'avis en deux temps : protocole et trousse d'abord, avis ensuite | Accepté | 2026-11-30 |
+| [ADR-0291](ADR-0291-seance-guidee.md) | Séance guidée sur des fichiers fournis, puis questionnaire écrit | Accepté | 2026-11-30 |
+| [ADR-0292](ADR-0292-donnees-des-participants.md) | Données des participants : comptes rendus anonymisés au dépôt, consentement gardé hors du dépôt | Accepté | 2026-11-30 |
+| [ADR-0293](ADR-0293-prototype-en-roue-et-trousse-de-seance.md) | Prototype remis en roue construite localement, avec une trousse de fichiers vérifiée | Accepté | 2026-11-30 |

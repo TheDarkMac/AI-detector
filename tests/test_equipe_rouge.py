@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from c2pa_essai import ecrire_liste, manifeste, signer
 
+from banc.c2pa_essai import ecrire_liste, manifeste, signer
 from voight_kampff.analyse import Analyse, analyser
 
 pytestmark = pytest.mark.exigence("NF-09", "NF-19")

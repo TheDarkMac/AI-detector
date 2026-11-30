@@ -49,3 +49,4 @@ Le §10 demande de valider le besoin auprès d'utilisateurs réels avant de fige
 | Date | Modification |
 | --- | --- |
 | 2026-10-26 | Création |
+| 2026-11-30 | Recueil mené par T105 en deux temps (ADR-0290 à ADR-0293) ; T105 sautée jusque-là (ERR-0018) |
