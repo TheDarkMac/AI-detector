@@ -3,7 +3,7 @@
 - **Branche** : `correctif/ERR-0015-visualisations-trop-nombreuses`
 - **Dates** : 2026-11-29 → 2026-11-30
 - **Exigences couvertes** : ES-04 (une réponse du processus de travail que le rapport ne peut pas porter devient une analyse non menée)
-- **Décisions** : [ADR-0281](../decisions/ADR-0281-visualisations-bornees-a-la-reception.md), « Proposé », à valider pendant la revue de la PR
+- **Décisions** : [ADR-0281](../decisions/ADR-0281-visualisations-bornees-a-la-reception.md), validé pendant la revue de la PR
 - **Errata** : [ERR-0015](../errata/ERR-0015-visualisations-trop-nombreuses.md), [ERR-0016](../errata/ERR-0016-tests-du-banc-dependants-du-temps.md)
 
 ## Objectif
@@ -28,6 +28,7 @@ Corriger le seul écart de l'évaluation de T101 (journal de T101, « Reste à f
 8. Rapport publié tel quel dans `docs/verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/` ; `python -m banc.fiches --taux` sur lui ; chiffres du texte rédigé de trois fiches mis à jour (pages, versions, double compression) ; page des rapports v1.1 ; matrice ; tests de publication étendus à ce rapport (aucun écart, fiches accordées à lui).
 9. Suite complète sous coverage, en 17 minutes 15 : 3 584 tests verts, 4 ignorés (lanceur de l'environnement virtuel, cjpeg de mozjpeg absent), aucun échec ; couverture du paquet et du banc à 100 % ; Ruff, mypy et markdownlint sans erreur ; matrice à jour.
 10. PR [#51](https://github.com/TheDarkMac/AI-detector/pull/51) ouverte vers `detector` (commits `510c8fb`, `98614b0`, `cec04b5`, `c101698`, `e2e30bf`).
+11. CI de `75d7ee9` : `lint-markdown` en échec sur le seul contrôle des ADR « Proposé » (ADR-0129), comme attendu. ADR-0281 validé par TheDarkMac (« Oui, valide ADR-0281 ») et passé à « Accepté ».
 
 ## Problèmes rencontrés
 
@@ -49,5 +50,4 @@ Corriger le seul écart de l'évaluation de T101 (journal de T101, « Reste à f
 
 ## Reste à faire
 
-- Valider ADR-0281 pendant la revue de la PR (statut « Proposé »).
 - Relancer le contrôle des lancements de push sur le merge de ce correctif ; celui du merge de T101 (code 46298533933) reste en échec, corrigé ici (ERR-0016).

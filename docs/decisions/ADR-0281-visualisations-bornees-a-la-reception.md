@@ -1,8 +1,8 @@
 # ADR-0281 — Visualisations bornées à la réception : 16 pour le fichier, module partiel au-delà
 
-- **Statut** : Proposé
+- **Statut** : Accepté
 - **Date** : 2026-11-29
-- **Décideur** : l'assistant, pendant le correctif d'ERR-0015 demandé par TheDarkMac (« Oui, lance le correctif ») ; à valider pendant la revue de sa PR
+- **Décideur** : TheDarkMac, sur proposition de l'assistant non posée en question pendant le correctif d'ERR-0015, validée pendant la revue de sa PR
 - **Tâche** : correctif ERR-0015 (après T101)
 - **Exigences liées** : ES-04, F-84 ; ADR-0036, ADR-0200, ADR-0212, ADR-0226 ; M-10
 
@@ -52,3 +52,4 @@ Option A : `_Reception._visualisation` (`_orchestration/travail.py`) compte les 
 | Date | Modification |
 | --- | --- |
 | 2026-11-29 | Création, statut « Proposé » |
+| 2026-11-30 | Validé par TheDarkMac pendant la revue de la PR #51 (« Oui, valide ADR-0281 ») : statut « Accepté » |
