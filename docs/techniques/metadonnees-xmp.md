@@ -143,6 +143,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Audio et vidéo : FLAC, Ogg, WebM, MP3 et AAC n'ont pas d'emplacement XMP normalisé, `xmp` ne s'y applique pas. Dans un MP4, un MOV ou un M4A, un paquet des pistes (`trak`) n'est pas lu ([ADR-0132](../decisions/ADR-0132-emplacements-lus-dans-les-conteneurs-audio-et-video.md)). Un `udta` mal formé arrête le parcours : `xmp` le dit par l'arrêt du conteneur, `quicktime` par le bloc qu'il n'a pas lu.
 - Un paquet dont le XML est invalide est lu jusqu'à l'erreur ; ce qui précède est observé, et le paquet est non mené pour format partiel.
 - Des noms locaux qui ne diffèrent que par un caractère remplacé par un tiret donnent le même nom d'observation.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-001` : `exiftool -all=` efface DigitalSourceType (création, retouche ou montage par IA), CreatorTool et l'historique ; `ER-002` : DigitalSourceType en toutes lettres (« trained algorithmic media »), un nom coupé par une espace sans chasse, un générateur absent de la liste (« FLUX.1 [dev] ») ne sont pas reconnus ; `ER-007` : la propriété trainedAlgorithmicMedia écrite dans une photo authentique donne un indice fort vers l'origine IA (R-XMP-001) ; `ER-008` : le commentaire Screenshot effacé. Tenu, `ER-003` : la déclaration est lue en attribut, sous un autre préfixe, en `rdf:resource`, dans une alternative `rdf:Alt` et dans un second paquet.
 
 ## Sécurité
 
@@ -165,3 +166,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-14 | 0.6.0 | Lieux nommés et textes libres marqués `lieu` et `texte_libre` ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
 | 2026-11-14 | 0.7.0 | `dcterms:provenance`, adresse d'un manifeste C2PA distant, marquée `numero_de_serie` (T30, ADR-0173) |
 | 2026-11-17 | 0.7.1 | Encodage déclaré qu'expat ne lit pas : lecture partielle au lieu d'une erreur du module (ERR-0012, T52, complément bureautique) |
+| 2026-11-30 | 0.7.1 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

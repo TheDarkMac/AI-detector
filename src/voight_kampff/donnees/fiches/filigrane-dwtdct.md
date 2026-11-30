@@ -148,6 +148,7 @@ Sur les essais de T32 (38 photographies marquées par la bibliothèque, comme ch
 - **Autres usages de la bibliothèque** : un autre message, d'autres échelles, la méthode `dwtDctSvd` ou `rivaGan` ne sont pas lus.
 - **Formats** : WebP et HEIC non lus ; JPEG CMYK ou YCCK, à codage arithmétique, sans perte, hiérarchique ou en douze bits, PNG entrelacé : analyse non menée, format partiel. Un PNG en seize bits est lu par son octet de poids fort.
 - **Pixels** : l'IDCT de l'outil diffère de celle de libjpeg de quelques niveaux sur quelques pixels (au plus 3 sur les essais de T32, 0,04 en moyenne ; le test-oracle admet 4) ; sans effet mesuré sur la lecture.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-012` : un recadrage d'un pixel efface le message de SD 1 et de SDXL ; `ER-013` : une compression JPEG en 4:2:0 par cjpeg l'efface, en qualité 75 pour SDXL et dès la qualité 90 pour FLUX.1 ; `ER-014` : le message posé par la bibliothèque publique sur une fractale d'ImageMagick donne un indice fort vers l'origine IA.
 
 ## Sécurité
 
@@ -161,3 +162,4 @@ Sur les essais de T32 (38 photographies marquées par la bibliothèque, comme ch
 | Date | Version du module | Modification |
 | --- | --- | --- |
 | 2026-11-16 | 0.1.0 | Création (T32, ADR-0202 à ADR-0206) |
+| 2026-11-30 | 0.1.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

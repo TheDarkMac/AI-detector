@@ -117,6 +117,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Un tableau qui contient un tableau, un dictionnaire ou un objet nul n'est pas observé (non mené).
 - Les séquences d'échappement de langue d'une chaîne UTF-16 (§7.9.2.2) sont gardées dans le texte.
 - Les révisions antérieures ne sont pas comparées : un auteur remplacé par une mise à jour n'est pas au rapport (T50).
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-006` : le nom du générateur dans Creator et Producer, écrit avec une lettre cyrillique qui s'affiche comme la latine (« ChatGPT » au C cyrillique), n'est pas reconnu.
 
 ## Sécurité
 
@@ -135,3 +136,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | `Title`, `Subject`, `Keywords` marqués `texte_libre` ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
 | 2026-11-17 | 0.3.0 | Renvoi aux éléments actifs signalés par `actifspdf` (T52) ; module inchangé |
+| 2026-11-30 | 0.3.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

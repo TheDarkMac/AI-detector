@@ -68,3 +68,4 @@ Effectifs d'originaux tirés pour les dérivés (transformés, retouchés, malfo
 | Date | Modification |
 | --- | --- |
 | 2026-11-25 | Création |
+| 2026-11-30 | Retouches soignées faites en T102 par des scripts qui connaissent les règles ([ADR-0285](ADR-0285-retouches-soignees-par-scripts-informes.md)) |

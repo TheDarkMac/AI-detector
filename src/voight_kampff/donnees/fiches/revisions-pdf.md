@@ -130,6 +130,7 @@ Sur le corpus de référence (tableau ci-dessus), R-REVISIONSPDF-002 se déclenc
 - Les signatures ne sont pas vérifiées ; les droits DocMDP sont observés, pas comparés aux changements ; une signature dont le champ a été retiré n'est pas vue.
 - Document chiffré : rien n'est déchiffré ([ADR-0210](../decisions/ADR-0210-versions-d-un-pdf-chiffre.md)) ; les objets rangés dans des flux d'objets ne se lisent pas, ni les dates.
 - Les dates sont déclarées par le logiciel : elles se falsifient, et beaucoup de logiciels ne mettent pas `/ModDate` à jour (exiftool la laisse telle quelle).
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-016`, `ER-017`, `ER-018` : un PDF modifié en mise à jour incrémentale, puis réécrit en entier (Ghostscript, pdftocairo) ou aplati en images, n'a plus qu'une version ; un PDF signé puis modifié, réécrit par Ghostscript, n'a plus de signature : aucun indice ne reste.
 
 ## Sécurité
 
@@ -141,3 +142,4 @@ Mêmes protections que le lecteur PDF du projet : lecture stricte, aucune exécu
 | --- | --- | --- |
 | 2026-11-16 | 0.1.0 | Création |
 | 2026-11-17 | 0.2.0 | Objets changés un par un, en tableau (T51, ADR-0217) ; F-61 |
+| 2026-11-30 | 0.2.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

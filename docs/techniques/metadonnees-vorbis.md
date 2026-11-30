@@ -108,6 +108,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Le CRC des pages Ogg n'est pas vérifié.
 - Un paquet de commentaires de plus de 16 Mio n'est pas lu (format partiel).
 - Deux flux d'un même Ogg qui portent le même champ donnent deux observations du même nom.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-006` : le nom du générateur dans ENCODER, écrit avec une lettre cyrillique qui s'affiche comme la latine, n'est pas reconnu.
 
 ## Sécurité
 
@@ -122,3 +123,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Directions origine IA permises : règles du catalogue sur ses observations (T22, ADR-0142, ADR-0146) |
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | Lieu et textes libres marqués ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
+| 2026-11-30 | 0.3.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

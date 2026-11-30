@@ -116,6 +116,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Archive : mêmes limites que pour `ooxml` (modes stocké et deflate, entrées en double, en-tête local différent, CRC non vérifié, ADR-0137).
 - Un document OpenDocument à plat (`.fodt`, XML seul) n'est pas un ODT : il n'est pas identifié comme tel (ADR-0070).
 - Un enfant d'`office:meta` qui contient d'autres éléments n'est observé que par son texte direct et ses attributs.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-006` : le nom du générateur dans `meta:generator`, écrit avec une lettre cyrillique qui s'affiche comme la latine, n'est pas reconnu.
 
 ## Sécurité
 
@@ -135,3 +136,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-17 | 0.3.0 | Renvoi : macros, événements, objets et références hors de l'archive signalés par `actifsbureau` (T52, complément bureautique, ADR-0228, ADR-0229) ; module inchangé |
 | 2026-11-17 | 0.3.1 | Encodage déclaré qu'expat ne lit pas : lecture partielle au lieu d'une erreur du module (ERR-0012, T52, complément bureautique) |
 | 2026-11-23 | 0.3.1 | Renvoi : durée et cycles d'édition, identifiants de session, modifications suivies et commentaires lus par `historique` (T81, ADR-0248, ADR-0249) |
+| 2026-11-30 | 0.3.1 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

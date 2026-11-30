@@ -119,6 +119,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Un élément d'`ilst` dont la clé n'est pas dans `keys` est non mené.
 - La langue des boîtes `data` et des textes de `udta` n'est pas observée ; Mac Roman est appliqué à tous les codes de langue Macintosh, quelle que soit l'écriture de la langue.
 - Les boîtes 3GPP autres que les textes (`loci`, `kywd`, `albm`, `yrrc`, `rtng`, `clsf`) sont observées par leur taille.
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-006` : le nom du générateur dans `©too` (MP4) et `©swr` (MOV), écrit avec une lettre cyrillique qui s'affiche comme la latine, n'est pas reconnu.
 
 ## Sécurité
 
@@ -134,3 +135,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Directions origine IA permises : règles du catalogue sur ses observations (T22, ADR-0142, ADR-0146) |
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | Lieux nommés et textes libres marqués ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
+| 2026-11-30 | 0.3.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

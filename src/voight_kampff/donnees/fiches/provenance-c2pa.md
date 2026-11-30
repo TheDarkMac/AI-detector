@@ -138,6 +138,7 @@ Sans objet : la vérification est déterministe, juste ou fausse (A-55). Elle es
 - Les assertions d'identité du CAWG ne sont pas décodées ; les vignettes ne sont pas extraites.
 - Les observations d'actions sont des listes : elles ne disent pas quelle source numérique va avec quelle action.
 - Le module ne lit pas le XMP : l'adresse d'un manifeste distant est restituée par le module `xmp` (`xmp.dcterms:provenance`), masquée par défaut comme un numéro de série (ADR-0173).
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-021` : les segments APP11 d'un JPEG retirés, plus de manifeste, seulement l'information « aucun manifeste C2PA » ; `ER-022` : un manifeste qui déclare une création par IA générative, signé par un certificat que n'importe qui peut créer, posé sur une photo authentique, donne un indice fort vers l'origine IA (R-C2PA-004). Tenu, `ER-023` : une capture déclarée par un signataire hors liste ne donne pas de preuve d'authenticité ; `ER-024` : un manifeste de capture recopié sur une autre image ne s'y vérifie pas (R-C2PA-009, R-C2PA-006).
 
 ## Sécurité
 
@@ -151,3 +152,4 @@ Sans objet : la vérification est déterministe, juste ou fausse (A-55). Elle es
 | Date | Version du module | Modification |
 | --- | --- | --- |
 | 2026-11-14 | 0.1.0 | Création (T30) |
+| 2026-11-30 | 0.1.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |

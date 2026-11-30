@@ -137,6 +137,7 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 - Les blocs EXIF portés autrement ne sont pas lus : texte brut « Raw profile type exif » d'un PNG (relevé par le module `textepng`), ressource Photoshop `0x0422`, segment APP1 après le premier SOS.
 - Les positions des valeurs ne sont pas données une à une : la localisation est celle du bloc et du répertoire.
 - Le module ne vérifie ni les dates ni la cohérence entre étiquettes : les règles de T23 le font, sur ses observations seulement ; un écart avec le XMP ou l'IPTC n'est pas relevé (ADR-0147, ADR-0150).
+- **Équipe rouge** (T102, [page de l'équipe rouge](../verification/equipe-rouge.md)) : `ER-001` : `exiftool -all=` efface l'étiquette Software et les paramètres d'AUTOMATIC1111, aucun constat ne reste vers l'origine IA ; `ER-002` : « Midjourney » écrit avec un M cyrillique, qui s'affiche comme le vrai au rapport, et des paramètres écrits avec une espace avant les deux-points ne sont pas reconnus ; `ER-007` : « Midjourney » écrit dans l'étiquette Software d'une photo qui déclare un appareil Canon donne un indice fort vers l'origine IA (R-EXIF-001) ; `ER-008` : le commentaire Screenshot effacé, plus d'indice de capture d'écran.
 
 ## Sécurité
 
@@ -156,3 +157,4 @@ Le niveau de chaque indice est celui que permet son taux de faux positifs, mesur
 | 2026-11-13 | 0.2.0 | Règles du catalogue sur ses observations : incohérences internes et absence, informations neutres (T23, ADR-0147 à ADR-0152) ; module inchangé |
 | 2026-11-14 | 0.3.0 | Direction transformation permise : indice de transfert du catalogue sur ses observations, `R-EXIF-014` (T24, ADR-0153 à ADR-0157) ; code du module inchangé |
 | 2026-11-14 | 0.4.0 | Textes libres marqués `texte_libre` ; contrôle avant publication (T25, ADR-0158 à ADR-0163) |
+| 2026-11-30 | 0.4.0 | Limites connues : attaques de l'équipe rouge (T102, ADR-0284) ; module inchangé |
