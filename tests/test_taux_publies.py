@@ -368,6 +368,8 @@ RACINE = Path(__file__).resolve().parent.parent
 EVALUATIONS = RACINE / "docs" / "verification" / "evaluations"
 PREMIERE = EVALUATIONS / "reference-1.0.0-catalogue-0.20.1"
 SECONDE = EVALUATIONS / "reference-1.0.0-catalogue-0.21.0"
+CORRIGEE = EVALUATIONS / "reference-1.0.0-catalogue-0.21.0-ERR-0015"
+"""Évaluation de l'outil livré après le correctif ERR-0015 : celle que citent les fiches."""
 
 
 def _publie(dossier: Path) -> dict[str, Any]:
@@ -379,7 +381,7 @@ def _publie(dossier: Path) -> dict[str, Any]:
 def test_rapports_publies_sur_le_corpus_de_reference() -> None:
     manifeste = RACINE / "banc" / "reference" / "corpus.toml"
     empreinte = hashlib.sha256(manifeste.read_bytes()).hexdigest()
-    for dossier in (PREMIERE, SECONDE):
+    for dossier in (PREMIERE, SECONDE, CORRIGEE):
         doc = _publie(dossier)
         assert doc["publiable"] is True
         assert doc["corpus"]["empreinte"] == empreinte
@@ -390,12 +392,25 @@ def test_rapports_publies_sur_le_corpus_de_reference() -> None:
     assert _publie(PREMIERE)["versions"]["catalogue"]["version"] == "0.20.1"
 
 
-def test_seconde_passe_avec_le_catalogue_livre() -> None:
-    doc = _publie(SECONDE)
+@pytest.mark.parametrize("dossier", [SECONDE, CORRIGEE], ids=["seconde", "corrigee"])
+def test_evaluation_avec_le_catalogue_livre(dossier: Path) -> None:
+    doc = _publie(dossier)
     assert doc["versions"]["catalogue"]["empreinte"] == _empreinte(LIVRE)
     assert not doc["versions"]["catalogue"]["fourni_par_utilisateur"]
     # Aucun indice au-dessus de sa mesure (guide du catalogue, §5).
     assert not [e for e in doc["ecarts"] if e.startswith("l'indice ")]
+
+
+@pytest.mark.exigence("ES-04")
+def test_evaluation_corrigee_sans_ecart() -> None:
+    """Après ERR-0015, aucun arrêt brutal ni aucun écart ; le seul fichier qui en donnait un est
+    analysé (ADR-0281)."""
+    doc = _publie(CORRIGEE)
+    assert doc["ecarts"] == []
+    assert doc["fichiers"]["arrets_brutaux"] == {}
+    assert _publie(SECONDE)["ecarts"] == [
+        "authentiques/pdf/pdf-0371.pdf : arrêt brutal de l'analyse (ValueError)"
+    ]
 
 
 def test_niveaux_sans_effet_sur_les_taux_des_regles() -> None:
@@ -439,10 +454,10 @@ def test_catalogue_livre_inscrit_d_apres_la_premiere_passe() -> None:
 
 @pytest.mark.exigence("NF-09")
 def test_fiches_accordees_au_rapport_publie() -> None:
-    doc = _publie(SECONDE)
+    doc = _publie(CORRIGEE)
     noms = {m.identifiant: f"{m.fiche}.md" for m in manifestes.decouvrir()}
     assert set(doc["versions"]["techniques"]) == set(noms)
     for module, nom in noms.items():
         texte = (fiches.SOURCE / nom).read_text(encoding="utf-8")
-        lien = "../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md"
+        lien = f"../verification/evaluations/{CORRIGEE.name}/evaluation.md"
         assert fiches.bloc_des_taux(module, doc, lien) in texte, nom

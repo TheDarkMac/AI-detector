@@ -102,11 +102,11 @@ Le module n'émet aucun constat ; trois règles « moteur » du catalogue lisent
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `revisionspdf` 0.2.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `revisionspdf` 0.2.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1985 | 1/400 : 0,2 % [0,0 % ; 1,4 %] | 54/399 : 13,5 % [10,5 % ; 17,2 %] | — | 0 |
+| Authentiques | 2385 | 1985 | 0/400 : 0,0 % [0,0 % ; 1,0 %] | 55/400 : 13,8 % [10,7 % ; 17,5 %] | — | 0 |
 | Générés | 424 | 398 | 0/26 : 0,0 % [0,0 % ; 12,9 %] | — | 26/26 : 100,0 % [87,1 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 1178 | 0/116 : 0,0 % [0,0 % ; 3,2 %] | 0/116 : 0,0 % [0,0 % ; 3,2 %] | — | 0 |
 | Retouchés | 273 | 230 | 0/43 : 0,0 % [0,0 % ; 8,2 %] | — | 43/43 : 100,0 % [91,8 % ; 100,0 %] | 0 |
@@ -114,12 +114,12 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-REVISIONSPDF-002 v2 | indice | retouche | 54/399 : 13,5 % [10,5 % ; 17,2 %] | faible | faible |
-| R-REVISIONSPDF-003 v2 | indice | retouche | 0/399 : 0,0 % [0,0 % ; 1,0 %] | fort | fort |
+| R-REVISIONSPDF-002 v2 | indice | retouche | 55/400 : 13,8 % [10,7 % ; 17,5 %] | faible | faible |
+| R-REVISIONSPDF-003 v2 | indice | retouche | 0/400 : 0,0 % [0,0 % ; 1,0 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 
-Sur le corpus de référence (tableau ci-dessus), R-REVISIONSPDF-002 se déclenche sur 54 des 399 PDF authentiques analysés : beaucoup de documents ordinaires sont mis à jour après leur première version, et la règle reste « faible » ; R-REVISIONSPDF-003 passe à « fort » ([ADR-0101](../decisions/ADR-0101-bornes-des-niveaux-et-cible.md)). Le classement a été vérifié sur les huit échantillons ci-dessus et sur des documents synthétiques des tests.
+Sur le corpus de référence (tableau ci-dessus), R-REVISIONSPDF-002 se déclenche sur 55 des 400 PDF authentiques analysés : beaucoup de documents ordinaires sont mis à jour après leur première version, et la règle reste « faible » ; R-REVISIONSPDF-003 passe à « fort » ([ADR-0101](../decisions/ADR-0101-bornes-des-niveaux-et-cible.md)). Le classement a été vérifié sur les huit échantillons ci-dessus et sur des documents synthétiques des tests.
 
 ## Limites connues
 

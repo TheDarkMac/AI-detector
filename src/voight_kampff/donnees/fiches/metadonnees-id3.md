@@ -91,11 +91,11 @@ Une absence de balise est l'observation `id3.present` à faux ; la règle `R-ID3
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `id3` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `id3` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2025 | 1/360 : 0,3 % [0,0 % ; 1,6 %] | 0/359 : 0,0 % [0,0 % ; 1,1 %] | — | 0 |
+| Authentiques | 2385 | 2026 | 0/359 : 0,0 % [0,0 % ; 1,1 %] | 0/359 : 0,0 % [0,0 % ; 1,1 %] | — | 0 |
 | Générés | 424 | 424 | — | — | — | 0 |
 | Transformés | 1294 | 1260 | 1/34 : 2,9 % [0,5 % ; 14,9 %] | 0/33 : 0,0 % [0,0 % ; 10,4 %] | — | 0 |
 | Retouchés | 273 | 248 | 1/25 : 4,0 % [0,7 % ; 19,5 %] | — | 24/24 : 100,0 % [86,2 % ; 100,0 %] | 0 |

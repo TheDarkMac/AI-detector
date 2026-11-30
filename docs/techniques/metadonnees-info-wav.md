@@ -85,11 +85,11 @@ Une absence de liste et de bloc est l'observation `infowav.present` à faux ; la
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `infowav` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `infowav` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2251 | 1/134 : 0,7 % [0,1 % ; 4,1 %] | 0/133 : 0,0 % [0,0 % ; 2,8 %] | — | 0 |
+| Authentiques | 2385 | 2252 | 0/133 : 0,0 % [0,0 % ; 2,8 %] | 0/133 : 0,0 % [0,0 % ; 2,8 %] | — | 0 |
 | Générés | 424 | 424 | — | — | — | 0 |
 | Transformés | 1294 | 1280 | 1/14 : 7,1 % [1,3 % ; 31,5 %] | 0/13 : 0,0 % [0,0 % ; 22,8 %] | — | 0 |
 | Retouchés | 273 | 259 | 1/14 : 7,1 % [1,3 % ; 31,5 %] | — | 13/13 : 100,0 % [77,2 % ; 100,0 %] | 0 |

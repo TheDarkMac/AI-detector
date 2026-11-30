@@ -91,11 +91,11 @@ Règle de T24, un indice vers la transformation, au niveau que permet sa mesure,
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `iptc` 0.4.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `iptc` 0.4.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1776 | 1/609 : 0,2 % [0,0 % ; 0,9 %] | 0/608 : 0,0 % [0,0 % ; 0,6 %] | — | 0 |
+| Authentiques | 2385 | 1776 | 0/609 : 0,0 % [0,0 % ; 0,6 %] | 0/609 : 0,0 % [0,0 % ; 0,6 %] | — | 0 |
 | Générés | 424 | 330 | 0/94 : 0,0 % [0,0 % ; 3,9 %] | — | 94/94 : 100,0 % [96,1 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 781 | 0/513 : 0,0 % [0,0 % ; 0,7 %] | 0/335 : 0,0 % [0,0 % ; 1,1 %] | 178/178 : 100,0 % [97,9 % ; 100,0 %] | 0 |
 | Retouchés | 273 | 162 | 0/111 : 0,0 % [0,0 % ; 3,3 %] | — | 111/111 : 100,0 % [96,7 % ; 100,0 %] | 0 |
@@ -103,8 +103,8 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-IPTC-001 v2 | indice | origine_ia | 0/608 : 0,0 % [0,0 % ; 0,6 %] | fort | fort |
-| R-IPTC-003 v2 | indice | transformation | 0/608 : 0,0 % [0,0 % ; 0,6 %] | fort | fort |
+| R-IPTC-001 v2 | indice | origine_ia | 0/609 : 0,0 % [0,0 % ; 0,6 %] | fort | fort |
+| R-IPTC-003 v2 | indice | transformation | 0/609 : 0,0 % [0,0 % ; 0,6 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 

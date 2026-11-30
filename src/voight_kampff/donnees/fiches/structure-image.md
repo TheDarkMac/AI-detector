@@ -91,11 +91,11 @@ Les tailles viennent de deux études, citées dans chaque règle : Giudice et al
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `image` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `image` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1559 | 1/826 : 0,1 % [0,0 % ; 0,7 %] | 0/825 : 0,0 % [0,0 % ; 0,5 %] | — | 0 |
+| Authentiques | 2385 | 1559 | 0/826 : 0,0 % [0,0 % ; 0,5 %] | 0/826 : 0,0 % [0,0 % ; 0,5 %] | — | 0 |
 | Générés | 424 | 104 | 0/320 : 0,0 % [0,0 % ; 1,2 %] | — | 320/320 : 100,0 % [98,8 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 518 | 0/776 : 0,0 % [0,0 % ; 0,5 %] | 0/472 : 0,0 % [0,0 % ; 0,8 %] | 304/304 : 100,0 % [98,8 % ; 100,0 %] | 0 |
 | Retouchés | 273 | 120 | 0/153 : 0,0 % [0,0 % ; 2,4 %] | — | 153/153 : 100,0 % [97,6 % ; 100,0 %] | 0 |
@@ -103,22 +103,22 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-IMAGE-001 v2 | indice | transformation | 11/825 : 1,3 % [0,7 % ; 2,4 %] | modere | modere |
-| R-IMAGE-002 v2 | indice | transformation | 2/825 : 0,2 % [0,1 % ; 0,9 %] | fort | fort |
-| R-IMAGE-003 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-004 v3 | indice | transformation | 97/825 : 11,8 % [9,7 % ; 14,1 %] | faible | faible |
-| R-IMAGE-005 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-006 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-007 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-008 v2 | indice | transformation | 1/825 : 0,1 % [0,0 % ; 0,7 %] | fort | fort |
-| R-IMAGE-009 v2 | indice | transformation | 4/825 : 0,5 % [0,2 % ; 1,2 %] | modere | modere |
-| R-IMAGE-010 v2 | indice | transformation | 4/825 : 0,5 % [0,2 % ; 1,2 %] | modere | modere |
-| R-IMAGE-011 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-012 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-013 v2 | indice | transformation | 1/825 : 0,1 % [0,0 % ; 0,7 %] | fort | fort |
-| R-IMAGE-014 v2 | indice | transformation | 4/825 : 0,5 % [0,2 % ; 1,2 %] | modere | modere |
-| R-IMAGE-015 v2 | indice | transformation | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-IMAGE-016 v2 | indice | transformation | 46/825 : 5,6 % [4,2 % ; 7,4 %] | faible | faible |
+| R-IMAGE-001 v2 | indice | transformation | 11/826 : 1,3 % [0,7 % ; 2,4 %] | modere | modere |
+| R-IMAGE-002 v2 | indice | transformation | 2/826 : 0,2 % [0,1 % ; 0,9 %] | fort | fort |
+| R-IMAGE-003 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-004 v3 | indice | transformation | 98/826 : 11,9 % [9,8 % ; 14,2 %] | faible | faible |
+| R-IMAGE-005 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-006 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-007 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-008 v2 | indice | transformation | 1/826 : 0,1 % [0,0 % ; 0,7 %] | fort | fort |
+| R-IMAGE-009 v2 | indice | transformation | 4/826 : 0,5 % [0,2 % ; 1,2 %] | modere | modere |
+| R-IMAGE-010 v2 | indice | transformation | 4/826 : 0,5 % [0,2 % ; 1,2 %] | modere | modere |
+| R-IMAGE-011 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-012 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-013 v2 | indice | transformation | 1/826 : 0,1 % [0,0 % ; 0,7 %] | fort | fort |
+| R-IMAGE-014 v2 | indice | transformation | 4/826 : 0,5 % [0,2 % ; 1,2 %] | modere | modere |
+| R-IMAGE-015 v2 | indice | transformation | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-IMAGE-016 v2 | indice | transformation | 46/826 : 5,6 % [4,2 % ; 7,3 %] | faible | faible |
 | R-IMAGE-017 v2 | indice | authenticite | 0/473 : 0,0 % [0,0 % ; 0,8 %] | fort | fort |
 | R-IMAGE-018 v2 | indice | authenticite | 0/473 : 0,0 % [0,0 % ; 0,8 %] | fort | fort |
 | R-IMAGE-019 v2 | indice | authenticite | 0/473 : 0,0 % [0,0 % ; 0,8 %] | fort | fort |

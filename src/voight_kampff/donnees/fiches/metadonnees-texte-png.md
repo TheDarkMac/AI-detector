@@ -89,11 +89,11 @@ Règle de T24, un indice vers la transformation, au niveau que permet sa mesure,
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `textepng` 0.4.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `textepng` 0.4.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2216 | 1/169 : 0,6 % [0,1 % ; 3,3 %] | 0/168 : 0,0 % [0,0 % ; 2,2 %] | — | 0 |
+| Authentiques | 2385 | 2217 | 0/168 : 0,0 % [0,0 % ; 2,2 %] | 0/168 : 0,0 % [0,0 % ; 2,2 %] | — | 0 |
 | Générés | 424 | 220 | 0/204 : 0,0 % [0,0 % ; 1,8 %] | — | 198/204 : 97,1 % [93,7 % ; 98,6 %] | 0 |
 | Transformés | 1294 | 1045 | 1/249 : 0,4 % [0,1 % ; 2,2 %] | 0/129 : 0,0 % [0,0 % ; 2,9 %] | 118/119 : 99,2 % [95,4 % ; 99,9 %] | 0 |
 | Retouchés | 273 | 239 | 1/34 : 2,9 % [0,5 % ; 14,9 %] | — | 33/33 : 100,0 % [89,6 % ; 100,0 %] | 0 |

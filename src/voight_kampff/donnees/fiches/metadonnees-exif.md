@@ -110,11 +110,11 @@ Règle de T24, un indice vers la transformation, au niveau que permet sa mesure,
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `exif` 0.4.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `exif` 0.4.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1559 | 1/826 : 0,1 % [0,0 % ; 0,7 %] | 0/825 : 0,0 % [0,0 % ; 0,5 %] | — | 0 |
+| Authentiques | 2385 | 1559 | 0/826 : 0,0 % [0,0 % ; 0,5 %] | 0/826 : 0,0 % [0,0 % ; 0,5 %] | — | 0 |
 | Générés | 424 | 104 | 0/320 : 0,0 % [0,0 % ; 1,2 %] | — | 320/320 : 100,0 % [98,8 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 343 | 0/951 : 0,0 % [0,0 % ; 0,4 %] | 0/571 : 0,0 % [0,0 % ; 0,7 %] | 380/380 : 100,0 % [99,0 % ; 100,0 %] | 0 |
 | Retouchés | 273 | 120 | 0/153 : 0,0 % [0,0 % ; 2,4 %] | — | 153/153 : 100,0 % [97,6 % ; 100,0 %] | 0 |
@@ -122,9 +122,9 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-EXIF-001 v2 | indice | origine_ia | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-EXIF-002 v2 | indice | origine_ia | 0/825 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-EXIF-014 v2 | indice | transformation | 2/825 : 0,2 % [0,1 % ; 0,9 %] | fort | fort |
+| R-EXIF-001 v2 | indice | origine_ia | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-EXIF-002 v2 | indice | origine_ia | 0/826 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-EXIF-014 v2 | indice | transformation | 2/826 : 0,2 % [0,1 % ; 0,9 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 

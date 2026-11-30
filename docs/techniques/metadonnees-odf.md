@@ -92,11 +92,11 @@ Une absence de métadonnées est l'observation `odf.present` à faux ; la règle
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `odf` 0.3.1, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `odf` 0.3.1, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2351 | 1/34 : 2,9 % [0,5 % ; 14,9 %] | 0/33 : 0,0 % [0,0 % ; 10,4 %] | — | 0 |
+| Authentiques | 2385 | 2352 | 0/33 : 0,0 % [0,0 % ; 10,4 %] | 0/33 : 0,0 % [0,0 % ; 10,4 %] | — | 0 |
 | Générés | 424 | 398 | 0/26 : 0,0 % [0,0 % ; 12,9 %] | — | 26/26 : 100,0 % [87,1 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 1262 | 1/32 : 3,1 % [0,6 % ; 15,7 %] | 0/31 : 0,0 % [0,0 % ; 11,0 %] | — | 0 |
 | Retouchés | 273 | 264 | 1/9 : 11,1 % [2,0 % ; 43,5 %] | — | 8/8 : 100,0 % [67,6 % ; 100,0 %] | 0 |

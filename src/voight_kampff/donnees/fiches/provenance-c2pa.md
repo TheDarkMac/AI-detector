@@ -104,11 +104,11 @@ Les codes IPTC sont reconnus avec ou sans l'adresse du vocabulaire, en `http` ou
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `c2pa` 0.1.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `c2pa` 0.1.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 941 | 1/1444 : 0,1 % [0,0 % ; 0,4 %] | 0/1443 : 0,0 % [0,0 % ; 0,3 %] | — | 0 |
+| Authentiques | 2385 | 941 | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | — | 0 |
 | Générés | 424 | 26 | 0/398 : 0,0 % [0,0 % ; 1,0 %] | — | 371/398 : 93,2 % [90,3 % ; 95,3 %] | 1 |
 | Transformés | 1294 | 100 | 0/1194 : 0,0 % [0,0 % ; 0,3 %] | 0/814 : 0,0 % [0,0 % ; 0,5 %] | 380/380 : 100,0 % [99,0 % ; 100,0 %] | 0 |
 | Retouchés | 273 | 73 | 0/200 : 0,0 % [0,0 % ; 1,9 %] | — | 200/200 : 100,0 % [98,1 % ; 100,0 %] | 0 |
@@ -116,12 +116,12 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-C2PA-001 v1 | preuve | origine_ia | 0/1443 : 0,0 % [0,0 % ; 0,3 %] | — | — |
-| R-C2PA-002 v1 | preuve | retouche | 0/1443 : 0,0 % [0,0 % ; 0,3 %] | — | — |
+| R-C2PA-001 v1 | preuve | origine_ia | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | — | — |
+| R-C2PA-002 v1 | preuve | retouche | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | — | — |
 | R-C2PA-003 v1 | preuve | authenticite | 0/598 : 0,0 % [0,0 % ; 0,6 %] | — | — |
-| R-C2PA-004 v2 | indice | origine_ia | 0/1443 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-C2PA-005 v2 | indice | retouche | 0/1443 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-C2PA-006 v2 | indice | transformation | 0/1443 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-C2PA-004 v2 | indice | origine_ia | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-C2PA-005 v2 | indice | retouche | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-C2PA-006 v2 | indice | transformation | 0/1444 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 

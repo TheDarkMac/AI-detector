@@ -90,11 +90,11 @@ Une absence de dictionnaire est l'observation `infopdf.present` à faux ; la rè
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `infopdf` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `infopdf` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1985 | 1/400 : 0,2 % [0,0 % ; 1,4 %] | 0/399 : 0,0 % [0,0 % ; 1,0 %] | — | 0 |
+| Authentiques | 2385 | 1985 | 0/400 : 0,0 % [0,0 % ; 1,0 %] | 0/400 : 0,0 % [0,0 % ; 1,0 %] | — | 0 |
 | Générés | 424 | 398 | 0/26 : 0,0 % [0,0 % ; 12,9 %] | — | 26/26 : 100,0 % [87,1 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 1178 | 0/116 : 0,0 % [0,0 % ; 3,2 %] | 0/116 : 0,0 % [0,0 % ; 3,2 %] | — | 0 |
 | Retouchés | 273 | 230 | 0/43 : 0,0 % [0,0 % ; 8,2 %] | — | 43/43 : 100,0 % [91,8 % ; 100,0 %] | 0 |
@@ -102,8 +102,8 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-INFOPDF-001 v2 | indice | origine_ia | 0/399 : 0,0 % [0,0 % ; 1,0 %] | fort | fort |
-| R-INFOPDF-002 v2 | indice | origine_ia | 0/399 : 0,0 % [0,0 % ; 1,0 %] | fort | fort |
+| R-INFOPDF-001 v2 | indice | origine_ia | 0/400 : 0,0 % [0,0 % ; 1,0 %] | fort | fort |
+| R-INFOPDF-002 v2 | indice | origine_ia | 0/400 : 0,0 % [0,0 % ; 1,0 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 
