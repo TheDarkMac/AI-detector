@@ -29,6 +29,7 @@ Repris du [découpage](../00-plan/decoupage-taches.md) : « Équipe rouge : fich
 8. Limites connues de 18 fiches complétées (ER cités, ligne d'historique, module inchangé), copiées dans le paquet par `python -m banc.fiches` ; [page de l'équipe rouge](../verification/equipe-rouge.md) ; modèle de menace v1.6 ; matrice (NF-09, NF-19, ES-19) ; découpage v0.49 ; guide de la vérification v1.6 ; historiques d'ADR-0019 et d'ADR-0275.
 9. Index des décisions arrêté à ADR-0276 ([ERR-0017](../errata/ERR-0017-index-des-decisions-incomplet.md)) : ADR-0277 à ADR-0285 ajoutés, `tests/test_registres.py`.
 10. Suite complète sous coverage, en 17 minutes : 3 687 tests verts, 4 ignorés (lanceur de l'environnement virtuel, cjpeg de mozjpeg absent), un échec : `test_chaque_regle_orientee_est_visee`, R-XMP-002 et R-XMP-003 (retouche et montage par IA déclarés) n'étaient visées par aucun cas. Deux cas ajoutés à `ER-001`, fichiers régénérés ; tests de l'équipe rouge, des index, de la publication, des taux publiés et de la matrice relancés : 184 verts. Couverture de tout le paquet et du banc à 100 % ; Ruff, mypy et markdownlint sans erreur.
+11. PR [#52](https://github.com/TheDarkMac/AI-detector/pull/52) ouverte vers `detector` (commits `69b452a`, `39b42fc`, `2cf7b6a`, `6660e3b`).
 
 ## Problèmes rencontrés
 
