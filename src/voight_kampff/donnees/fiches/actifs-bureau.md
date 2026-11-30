@@ -119,11 +119,11 @@ Le module n'émet aucun constat ; quatre règles « moteur » du catalogue lisen
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `actifsbureau` 0.1.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `actifsbureau` 0.1.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2298 | 1/87 : 1,1 % [0,2 % ; 6,2 %] | 0/86 : 0,0 % [0,0 % ; 4,3 %] | — | 0 |
+| Authentiques | 2385 | 2299 | 0/86 : 0,0 % [0,0 % ; 4,3 %] | 0/86 : 0,0 % [0,0 % ; 4,3 %] | — | 0 |
 | Générés | 424 | 372 | 0/52 : 0,0 % [0,0 % ; 6,9 %] | — | 52/52 : 100,0 % [93,1 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 1210 | 1/84 : 1,2 % [0,2 % ; 6,4 %] | 0/83 : 0,0 % [0,0 % ; 4,4 %] | — | 0 |
 | Retouchés | 273 | 233 | 1/40 : 2,5 % [0,4 % ; 12,9 %] | — | 39/39 : 100,0 % [91,0 % ; 100,0 %] | 0 |

@@ -51,12 +51,19 @@ def _analyse(chemin: Path) -> Analyse:
 def test_resultats_dans_l_ordre_du_manifeste(tmp_path: Path, processus: int) -> None:
     corpus = corpora.charger(ecrire_corpus(tmp_path, FICHIERS))
     verrou, en_cours, maximum = threading.Lock(), [0], [0]
+    ensemble = threading.Event()
+    """Posé dès que deux analyses tournent à la fois : sans attente, une machine lente pourrait
+    finir chaque analyse avant que la suivante ne commence (ERR-0016)."""
 
     def analyser(chemin: Path) -> Analyse:
         with verrou:
             en_cours[0] += 1
             maximum[0] = max(maximum[0], en_cours[0])
+            if en_cours[0] > 1:
+                ensemble.set()
         try:
+            if processus > 1:
+                ensemble.wait(timeout=10)
             # Les derniers fichiers finissent les premiers : l'ordre ne vient pas de la fin.
             time.sleep(0.002 * (12 - int(chemin.stem[1:])))
             return _analyse(chemin)
@@ -107,7 +114,8 @@ def test_fichiers_deja_analyses_non_reanalyses(tmp_path: Path) -> None:
     assert {r.entree.chemin for r in notes} == set(list(FICHIERS)[5:])
 
 
-def test_fichier_modifie_arrete_apres_les_resultats_obtenus(tmp_path: Path) -> None:
+@pytest.mark.parametrize("processus", [1, 4])
+def test_fichier_modifie_arrete_apres_les_resultats_obtenus(tmp_path: Path, processus: int) -> None:
     corpus = corpora.charger(ecrire_corpus(tmp_path, FICHIERS))
     (tmp_path / "f06.txt").write_bytes(b"autre")
     notes: list[str] = []
@@ -117,11 +125,14 @@ def test_fichier_modifie_arrete_apres_les_resultats_obtenus(tmp_path: Path) -> N
             Partie.EVALUATION,
             _analyse,
             ["alpha"],
-            processus=4,
+            processus=processus,
             noter=lambda r: notes.append(r.entree.chemin),
         )
-    # Les fichiers qui précèdent ont été notés ; aucun n'est noté deux fois.
-    assert {"f00.txt", "f01.txt"} <= set(notes)
+    if processus == 1:
+        # Un fichier à la fois : ceux qui précèdent sont tous notés, dans l'ordre.
+        assert notes == list(FICHIERS)[:6]
+    # À plusieurs, un fichier qui précède peut être encore en cours quand l'erreur arrive
+    # (ERR-0016) : seul est garanti qu'aucun n'est noté deux fois, ni le fichier modifié.
     assert "f06.txt" not in notes
     assert len(notes) == len(set(notes)) < len(FICHIERS)
 
@@ -136,7 +147,7 @@ def test_erreurs_d_autres_fichiers_apres_les_resultats(tmp_path: Path) -> None:
         if chemin.name != "f00.txt":
             # Erreur après la fin du premier fichier, analysé en même temps.
             fini.wait(timeout=10)
-            time.sleep(0.2)
+            time.sleep(1)
             raise reseau.ReseauInterdit("socket.connect")
         if appels.count("f00.txt") == 2:
             fini.set()

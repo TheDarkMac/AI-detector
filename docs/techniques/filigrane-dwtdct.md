@@ -108,11 +108,11 @@ Indices vers l'origine IA, fondés sur une mesure, au niveau que permet leur tau
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `dwtdct` 0.1.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `dwtdct` 0.1.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1559 | 74/826 : 9,0 % [7,2 % ; 11,1 %] | 0/752 : 0,0 % [0,0 % ; 0,5 %] | — | 0 |
+| Authentiques | 2385 | 1559 | 73/826 : 8,8 % [7,1 % ; 11,0 %] | 0/753 : 0,0 % [0,0 % ; 0,5 %] | — | 0 |
 | Générés | 424 | 104 | 24/320 : 7,5 % [5,1 % ; 10,9 %] | — | 295/296 : 99,7 % [98,1 % ; 99,9 %] | 0 |
 | Transformés | 1294 | 343 | 195/951 : 20,5 % [18,1 % ; 23,2 %] | 0/459 : 0,0 % [0,0 % ; 0,8 %] | 295/297 : 99,3 % [97,6 % ; 99,8 %] | 0 |
 | Retouchés | 273 | 120 | 15/153 : 9,8 % [6,0 % ; 15,5 %] | — | 138/138 : 100,0 % [97,3 % ; 100,0 %] | 0 |
@@ -120,9 +120,9 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-DWTDCT-001 v2 | indice | origine_ia | 0/752 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-DWTDCT-002 v2 | indice | origine_ia | 0/752 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
-| R-DWTDCT-003 v2 | indice | origine_ia | 0/752 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-DWTDCT-001 v2 | indice | origine_ia | 0/753 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-DWTDCT-002 v2 | indice | origine_ia | 0/753 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
+| R-DWTDCT-003 v2 | indice | origine_ia | 0/753 : 0,0 % [0,0 % ; 0,5 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 

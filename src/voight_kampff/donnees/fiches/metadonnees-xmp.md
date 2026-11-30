@@ -111,11 +111,11 @@ Règle de T24, un indice vers la transformation, au niveau que permet sa mesure,
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `xmp` 0.7.1, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `xmp` 0.7.1, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 1179 | 1/1206 : 0,1 % [0,0 % ; 0,5 %] | 0/1205 : 0,0 % [0,0 % ; 0,3 %] | — | 0 |
+| Authentiques | 2385 | 1179 | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | — | 0 |
 | Générés | 424 | 78 | 0/346 : 0,0 % [0,0 % ; 1,1 %] | — | 341/346 : 98,6 % [96,7 % ; 99,4 %] | 1 |
 | Transformés | 1294 | 172 | 0/1122 : 0,0 % [0,0 % ; 0,3 %] | 0/742 : 0,0 % [0,0 % ; 0,5 %] | 374/380 : 98,4 % [96,6 % ; 99,3 %] | 0 |
 | Retouchés | 273 | 92 | 0/181 : 0,0 % [0,0 % ; 2,1 %] | — | 181/181 : 100,0 % [97,9 % ; 100,0 %] | 0 |
@@ -123,12 +123,12 @@ Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus referenc
 
 | Règle | Catégorie | Direction | Faux positifs | Niveau permis | Niveau |
 | --- | --- | --- | --- | --- | --- |
-| R-XMP-001 v2 | indice | origine_ia | 0/1205 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-XMP-002 v2 | indice | retouche | 0/1205 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-XMP-003 v2 | indice | retouche | 0/1205 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-XMP-004 v2 | indice | origine_ia | 0/1205 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-XMP-005 v2 | indice | origine_ia | 0/1205 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
-| R-XMP-013 v2 | indice | transformation | 2/1205 : 0,2 % [0,0 % ; 0,6 %] | fort | fort |
+| R-XMP-001 v2 | indice | origine_ia | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-XMP-002 v2 | indice | retouche | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-XMP-003 v2 | indice | retouche | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-XMP-004 v2 | indice | origine_ia | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-XMP-005 v2 | indice | origine_ia | 0/1206 : 0,0 % [0,0 % ; 0,3 %] | fort | fort |
+| R-XMP-013 v2 | indice | transformation | 2/1206 : 0,2 % [0,0 % ; 0,6 %] | fort | fort |
 
 <!-- Fin des taux mesurés. -->
 

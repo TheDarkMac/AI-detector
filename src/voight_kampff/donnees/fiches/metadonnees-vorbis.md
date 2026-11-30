@@ -84,11 +84,11 @@ Une absence de commentaires est l'observation `vorbis.present` à faux ; la règ
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `vorbis` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `vorbis` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2224 | 1/161 : 0,6 % [0,1 % ; 3,4 %] | 0/160 : 0,0 % [0,0 % ; 2,3 %] | — | 0 |
+| Authentiques | 2385 | 2225 | 0/160 : 0,0 % [0,0 % ; 2,3 %] | 0/160 : 0,0 % [0,0 % ; 2,3 %] | — | 0 |
 | Générés | 424 | 424 | — | — | — | 0 |
 | Transformés | 1294 | 1278 | 1/16 : 6,2 % [1,1 % ; 28,3 %] | 0/15 : 0,0 % [0,0 % ; 20,4 %] | — | 0 |
 | Retouchés | 273 | 261 | 1/12 : 8,3 % [1,5 % ; 35,4 %] | — | 11/11 : 100,0 % [74,1 % ; 100,0 %] | 0 |

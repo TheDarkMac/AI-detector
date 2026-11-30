@@ -49,3 +49,4 @@ Option A :
 | Date | Modification |
 | --- | --- |
 | 2026-11-26 | Création |
+| 2026-11-30 | Les fiches citent l'évaluation publiée après le correctif ERR-0015, troisième dossier de `docs/verification/evaluations/` ([ADR-0281](ADR-0281-visualisations-bornees-a-la-reception.md)) |

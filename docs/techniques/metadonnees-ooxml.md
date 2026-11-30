@@ -97,11 +97,11 @@ Une absence de propriétés est l'observation `ooxml.present` à faux ; la règl
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `ooxml` 0.3.1, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `ooxml` 0.3.1, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2331 | 1/54 : 1,9 % [0,3 % ; 9,8 %] | 0/53 : 0,0 % [0,0 % ; 6,8 %] | — | 0 |
+| Authentiques | 2385 | 2332 | 0/53 : 0,0 % [0,0 % ; 6,8 %] | 0/53 : 0,0 % [0,0 % ; 6,8 %] | — | 0 |
 | Générés | 424 | 398 | 0/26 : 0,0 % [0,0 % ; 12,9 %] | — | 26/26 : 100,0 % [87,1 % ; 100,0 %] | 0 |
 | Transformés | 1294 | 1241 | 1/53 : 1,9 % [0,3 % ; 9,9 %] | 0/52 : 0,0 % [0,0 % ; 6,9 %] | — | 0 |
 | Retouchés | 273 | 241 | 1/32 : 3,1 % [0,6 % ; 15,7 %] | — | 31/31 : 100,0 % [89,0 % ; 100,0 %] | 0 |

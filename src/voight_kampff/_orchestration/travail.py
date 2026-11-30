@@ -50,6 +50,7 @@ from voight_kampff._protocole import (
 )
 from voight_kampff._regles import Regle, conforme
 from voight_kampff.rapport.modele import (
+    NOMBRE_MAX_VISUALISATIONS,
     RAISONS_D_INTERRUPTION,
     VERSION_SCHEMA,
     Constat,
@@ -394,6 +395,8 @@ class _Reception:
         self._interruption: RaisonNonMenee | None = None
         self._memoire_depassee: Callable[[], bool] | None = None
         self._memoire_non_surveillee = False
+        self._visualisations = 0
+        """Visualisations admises, toutes parties confondues : le rapport en admet 16 (ADR-0281)."""
 
     def surveiller(self, memoire_depassee: Callable[[], bool] | None) -> None:
         """Sous macOS, mesure la mémoire du travail pendant l'attente (ADR-0080)."""
@@ -557,7 +560,18 @@ class _Reception:
 
     def _visualisation(self, visualisation: Visualisation) -> None:
         module = self._courant(visualisation.module, visualisation.partie)
-        module.visualisations.append(visualisation)
+        if self._visualisations < NOMBRE_MAX_VISUALISATIONS:
+            self._visualisations += 1
+            module.visualisations.append(visualisation)
+            return
+        # Au-delà, la visualisation est écartée et le module, partiel sur cette partie : une
+        # limite du rapport, comme une limite de l'analyse (ADR-0281, ERR-0015). Une seule
+        # analyse non menée par module et par partie, quel que soit le nombre d'écartées.
+        limite = NonMenee(
+            RaisonNonMenee.LIMITE_DEPASSEE, module.manifeste.identifiant, partie=module.partie
+        )
+        if limite not in module.non_menees:
+            module.non_menees.append(limite)
 
     def _non_menee(self, non_menee: NonMenee) -> None:
         if non_menee.module is None:

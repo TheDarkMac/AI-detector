@@ -42,6 +42,7 @@ from voight_kampff._orchestration.manifestes import Manifeste, ModuleInconnu
 from voight_kampff._orchestration.travail import ResultatTravail
 from voight_kampff.analyse import Analyse
 from voight_kampff.rapport.modele import (
+    NOMBRE_MAX_VISUALISATIONS,
     Dependance,
     Direction,
     EtatIsolation,
@@ -622,6 +623,27 @@ def test_factice_visualisation_seule_rend_le_module_partiel(descripteur: int) ->
     )
     assert etats(resultat)["alpha"] is EtatTechnique.PARTIELLE
     assert [(v.module, v.largeur, v.hauteur) for v in resultat.visualisations] == [("alpha", 1, 1)]
+    assert analyse_de(resultat).rapport().visualisations == resultat.visualisations
+
+
+@pytest.mark.exigence("ES-04")
+def test_factice_visualisations_bornees_pour_tout_le_fichier(descripteur: int) -> None:
+    # Au-delà de 16 visualisations, toutes parties confondues, les suivantes sont écartées et
+    # leur module est partiel, au lieu d'un rapport refusé (ADR-0281, ERR-0015).
+    resultat = executer(
+        descripteur,
+        (manifeste("alpha", ("jpeg", "pdf")),),
+        commande=factice("visualisations_trop_nombreuses"),
+    )
+    assert [v.partie for v in resultat.visualisations] == [1] * 10 + [3] * 6
+    assert len(resultat.visualisations) == NOMBRE_MAX_VISUALISATIONS
+    assert {(t.module, t.partie): t.etat for t in resultat.couverture.techniques} == {
+        ("alpha", 1): EtatTechnique.APPLIQUEE,
+        ("alpha", 3): EtatTechnique.PARTIELLE,
+    }
+    limites = [n for n in resultat.non_menees if n.raison is RaisonNonMenee.LIMITE_DEPASSEE]
+    assert limites == [NonMenee(RaisonNonMenee.LIMITE_DEPASSEE, "alpha", partie=3)]
+    assert not resultat.interrompue
     assert analyse_de(resultat).rapport().visualisations == resultat.visualisations
 
 

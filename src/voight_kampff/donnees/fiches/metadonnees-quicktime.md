@@ -93,11 +93,11 @@ Une absence de `udta` et de `meta` est l'observation `quicktime.present` à faux
 
 <!-- Taux mesurés : écrits par « python -m banc.fiches --taux », pas à la main. -->
 
-Mesurés le 2026-11-27 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0/evaluation.md)) : module `quicktime` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
+Mesurés le 2026-11-30 par le banc, sur la partie évaluation du corpus reference 1.0.0 ([rapport](../verification/evaluations/reference-1.0.0-catalogue-0.21.0-ERR-0015/evaluation.md)) : module `quicktime` 0.3.0, outil 0.1.0.dev0, catalogue 0.21.0. Chaque taux est donné avec son effectif et son intervalle de Wilson à 95 % ; un tiret marque un taux sans effectif. Les définitions sont celles d'[ADR-0104](../decisions/ADR-0104-definition-des-mesures.md).
 
 | Catégorie | Fichiers | Non applicables | Non analysables | Faux positifs | Faux négatifs | Confusions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Authentiques | 2385 | 2384 | 1/1 : 100,0 % [20,7 % ; 100,0 %] | — | — | 0 |
+| Authentiques | 2385 | 2385 | — | — | — | 0 |
 | Générés | 424 | 424 | — | — | — | 0 |
 | Transformés | 1294 | 1206 | 1/88 : 1,1 % [0,2 % ; 6,2 %] | 0/87 : 0,0 % [0,0 % ; 4,2 %] | — | 0 |
 | Retouchés | 273 | 272 | 1/1 : 100,0 % [20,7 % ; 100,0 %] | — | — | 0 |

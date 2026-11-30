@@ -208,7 +208,7 @@ id = "F-31"
 etat = "realisee"
 taches = ["T41"]
 methodes = ["test"]
-note = "Double compression alignée : premier pas de quantification estimé par calibrage, fréquence par fréquence, sur la luminance (Lukáš et Fridrich 2003, §4.1) ; décodage entropique du projet, séquentiel et progressif ; indice vers la transformation, seuils fixés à la main (ADR-0185 à ADR-0190), niveau « faible » d'après sa mesure (27 faux positifs sur 608 JPEG authentiques, T101). Double compression non alignée (recadrage) non cherchée."
+note = "Double compression alignée : premier pas de quantification estimé par calibrage, fréquence par fréquence, sur la luminance (Lukáš et Fridrich 2003, §4.1) ; décodage entropique du projet, séquentiel et progressif ; indice vers la transformation, seuils fixés à la main (ADR-0185 à ADR-0190), niveau « faible » d'après sa mesure (27 faux positifs sur 609 JPEG authentiques, T101 et correctif ERR-0015). Double compression non alignée (recadrage) non cherchée."
 
 [[exigence]]
 id = "F-32"
@@ -476,7 +476,7 @@ taches = ["T17", "T20", "T101"]
 methodes = ["test", "inspection"]
 justification = "Les fiches techniques se relisent ; les taux qu'elles publient sont mesurés par le banc, testé."
 preuve = ["docs/techniques/", "docs/verification/evaluations/README.md"]
-resultat = "Rubrique « Taux d'erreur » des 25 fiches écrite par le banc depuis le rapport publié de la seconde passe de T101, accord vérifié par tests/test_taux_publies.py ; texte rédigé des rubriques à relire par TheDarkMac pendant la revue de la PR de T101."
+resultat = "Rubrique « Taux d'erreur » des 25 fiches écrite par le banc depuis le dernier rapport publié (évaluation après le correctif ERR-0015), accord vérifié par tests/test_taux_publies.py ; texte rédigé des rubriques à relire par TheDarkMac pendant la revue de la PR de T101."
 note = "Banc d'évaluation livré (T17) ; fiches des quatre modules de métadonnées et gabarit (T20, docs/techniques/), concordance avec les manifestes testée ; chaque fiche arrive avec sa technique ; taux mesurés sur le corpus de référence 1.0.0 (T101, ADR-0279)."
 
 [[exigence]]
